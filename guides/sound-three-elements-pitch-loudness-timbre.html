@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="naver-site-verification" content="47461b4d6caa40f7468eb8d719005d01d284c880">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>소리의 3요소 — 높이·크기·음색과 배음 구조 | ML Music Studio</title>
+<meta name="description" content="소리의 높이는 주파수, 크기는 진폭, 음색은 파형·스펙트럼(배음)과 관계가 있습니다. 주기 계산, 옥타브, 진폭과 dB, 사인·삼각·사각·톱니파의 배음 크기 표, 엔벨로프(ADSR)와 시험에 자주 나오는 혼동을 정리했습니다.">
+<link rel="canonical" href="https://mlmusicstudio.co.kr/guides/sound-three-elements-pitch-loudness-timbre.html">
+<meta name="theme-color" content="#f4f5f3">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ML Music Studio">
+<meta property="og:url" content="https://mlmusicstudio.co.kr/guides/sound-three-elements-pitch-loudness-timbre.html">
+<meta property="og:title" content="소리의 3요소 — 높이·크기·음색과 배음 구조">
+<meta property="og:description" content="높이=주파수, 크기=진폭, 음색=배음. 주기·옥타브 계산, 파형별 배음 표, ADSR.">
+<meta property="og:image" content="https://mlmusicstudio.co.kr/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/guide.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2274337627237362" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "소리의 3요소 — 높이·크기·음색과 배음 구조",
+  "description": "소리의 높이·크기·음색이 주파수·진폭·배음과 어떻게 연결되는지, 파형별 배음 구조와 엔벨로프.",
+  "inLanguage": "ko",
+  "image": "https://mlmusicstudio.co.kr/og-image.png",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-11-27",
+  "author": { "@type": "Person", "name": "이효섭", "url": "https://mlmusicstudio.co.kr/about/" },
+  "publisher": { "@type": "Organization", "name": "ML Music Studio", "logo": { "@type": "ImageObject", "url": "https://mlmusicstudio.co.kr/og-image.png" } },
+  "mainEntityOfPage": "https://mlmusicstudio.co.kr/guides/sound-three-elements-pitch-loudness-timbre.html"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header"><div class="wrap bar"><a class="brand" href="/">ML Music Studio</a><nav class="site-nav" aria-label="주 메뉴"><details class="menu"><summary>메뉴</summary><ul class="nav"><li><a href="/work/">작업</a></li><li><a href="/studio/">녹음실</a></li><li><a href="/apps/">앱</a></li><li><a href="/tools/">웹 도구</a></li><li><a href="/plugins/">플러그인</a></li><li><a href="/guides/" aria-current="page">가이드</a></li></ul></details><ul class="nav nav-wide"><li><a href="/work/">작업</a></li><li><a href="/studio/">녹음실</a></li><li><a href="/apps/">앱</a></li><li><a href="/tools/">웹 도구</a></li><li><a href="/plugins/">플러그인</a></li><li><a href="/guides/" aria-current="page">가이드</a></li></ul></nav></div></header>
+
+<main class="wrap" id="main" tabindex="-1">
+<article class="article">
+  <div class="crumb"><a href="/guides/">가이드</a> / 도구 가이드</div>
+  <h1>소리의 3요소 — 높이·크기·음색</h1>
+  <div class="meta">도구 가이드 · 약 5분</div>
+
+  <p class="lede">두 소리를 귀로 구별할 때 쓰는 기준은 세 가지입니다. 얼마나 높은가, 얼마나 큰가, 어떤 결의 소리인가. 무대예술전문인 표준교재는 이를 높이(pitch)·크기(loudness)·음색(timbre)으로 부르고, 각각을 물리량 하나씩과 짝지어 설명합니다.</p>
+
+  <h2>세 요소와 짝이 되는 물리량</h2>
+  <table class="data">
+<tr><th>요소</th><th>관계있는 물리량</th><th>바꾸면 들리는 변화</th></tr>
+<tr><td>높이</td><td>주파수(Hz)</td><td>음이 올라가거나 내려감</td></tr>
+<tr><td>크기</td><td>진폭(음압)</td><td>같은 음이 세지거나 약해짐</td></tr>
+<tr><td>음색</td><td>파형·스펙트럼(배음 구성)</td><td>같은 음, 같은 크기인데 악기가 달라짐</td></tr>
+  </table>
+
+  <h2>높이 — 주파수와 주기</h2>
+  <div class="formula">
+    주기 T = 1 ÷ f      (f = 주파수, Hz)
+  </div>
+  <div class="example">
+    <h3>계산 예시 — 440 Hz와 110 Hz</h3>
+    <p>440 Hz의 주기는 1 ÷ 440 ≈ <strong>2.27 ms</strong>, 110 Hz는 1 ÷ 110 ≈ <strong>9.09 ms</strong>입니다. 주파수가 4배 차이 나므로 두 음은 정확히 두 옥타브 떨어져 있습니다.</p>
+  </div>
+  <p>옥타브는 주파수의 비율로 정해집니다. 2배면 한 옥타브 위, 절반이면 한 옥타브 아래입니다. 그래서 50 Hz 차이라도 저음역에서는 큰 음정 차이가 되고 고음역에서는 거의 구별되지 않습니다. 주파수와 파장 환산은 <a class="inline" href="/guides/frequency-and-wavelength.html">주파수와 파장 계산</a>에 따로 정리했습니다.</p>
+
+  <h2>크기 — 진폭과 데시벨</h2>
+  <div class="formula">
+    레벨 변화(dB) = 20 × log(나중 진폭 ÷ 처음 진폭)
+  </div>
+  <p>음압 진폭을 2배로 하면 약 +6 dB, 절반으로 줄이면 약 −6 dB입니다. 하지만 사람이 느끼는 크기는 주파수에 따라 달라서, 같은 음압이라도 귀가 예민한 3~4 kHz 부근은 더 크게, 저음은 더 작게 들립니다. 측정기의 A·C 가중치가 이 차이를 반영하기 위한 장치입니다(<a class="inline" href="/guides/spl-meter-weighting-fast-slow-leq.html">SPL 미터 설정 읽는 법</a>).</p>
+
+  <h2>음색 — 기음과 배음</h2>
+  <p>악기 소리는 여러 순음이 겹친 복합음입니다. 가장 낮은 성분이 기음이고, 기음의 정수배 주파수 성분이 배음입니다. 기음이 110 Hz라면 2배음 220 Hz, 3배음 330 Hz, 4배음 440 Hz가 이어집니다. 기음이 같아도 배음마다 세기가 다르면 파형이 달라지고, 귀는 그 차이를 다른 음색으로 받아들입니다.</p>
+  <table class="data">
+<tr><th>파형</th><th>들어 있는 배음</th><th>n배음의 상대 크기</th><th>3배음 크기</th></tr>
+<tr><td>사인파</td><td>없음(기음만)</td><td>—</td><td>—</td></tr>
+<tr><td>삼각파</td><td>홀수 배음</td><td>1/n²</td><td>약 −19.1 dB</td></tr>
+<tr><td>사각파</td><td>홀수 배음</td><td>1/n</td><td>약 −9.5 dB</td></tr>
+<tr><td>톱니파</td><td>모든 정수배 배음</td><td>1/n</td><td>약 −9.5 dB</td></tr>
+  </table>
+  <p>표의 dB 값은 기음 대비 크기를 20 × log로 바꾼 것입니다(1/3 → −9.5 dB, 1/9 → −19.1 dB). 배음이 빨리 줄어드는 삼각파는 사인파에 가깝게 부드럽고, 짝수 배음까지 모두 가진 톱니파가 가장 밝고 거칩니다.</p>
+
+  <h2>시간 축의 음색 — 엔벨로프</h2>
+  <p>소리의 크기가 시작부터 끝까지 변하는 모양을 엔벨로프라 하고, 보통 Attack·Decay·Sustain·Release(ADSR) 네 구간으로 나눕니다. 표준교재도 모든 소리가 고유한 엔벨로프를 갖고 이것이 음색에 중요한 영향을 준다고 설명합니다. 건반을 때리는 피아노와 활로 이어 긋는 현악기는 배음 구성뿐 아니라 이 시간 모양에서도 크게 다릅니다.</p>
+
+  <h2>시험에서 자주 헷갈리는 점</h2>
+  <ul>
+    <li><strong>음색을 진폭과 연결한다.</strong> 음색의 짝은 파형·스펙트럼입니다.</li>
+    <li><strong>주파수가 높으면 크게 들린다고 본다.</strong> 주파수는 높이, 크기는 진폭입니다. 다만 같은 음압에서도 주파수에 따라 느끼는 크기가 달라지는 것은 별개의 현상입니다.</li>
+    <li><strong>배음과 오버톤을 같은 말로 쓴다.</strong> 표준교재는 기음의 정수배가 아닌 높은 성분을 오버톤으로 구분합니다(스네어의 와이어 소리처럼 불규칙한 성분).</li>
+  </ul>
+
+  <div class="callout">
+    <div class="ico">🎛️</div>
+    <div class="body">
+      <b>신호 발생기</b>
+      <p>같은 주파수를 사인·삼각·사각파로 바꿔 들으며 음색 차이를 확인해 보세요. 처음에는 볼륨을 작게 시작합니다.</p>
+      <a href="/generator.html">▸ 신호 발생기 열기</a>
+    </div>
+  </div>
+
+  <div class="related">
+    <h2>이어서 읽기</h2>
+    <a href="/guides/frequency-and-wavelength.html">주파수와 파장 계산 — 저역 룸모드·베이스트랩·마이크 위치 <span>· 도구 가이드</span></a>
+    <a href="/guides/decibel-formulas-and-units.html">데시벨 공식과 단위 총정리 — 10log·20log, dBu·dBV·dBFS·dB SPL <span>· 도구 가이드</span></a>
+    <a href="/guides/">가이드 전체 보기 <span>· ML Music Studio</span></a>
+  </div>
+
+  <!-- author-box -->
+  <aside class="author-box" aria-label="글쓴이">
+    <div class="who"><strong>이효섭</strong> · 사운드 엔지니어</div>
+    <p>ML Music Studio를 운영하며, 현장에서 쓰는 앱과 웹 도구를 만듭니다.</p>
+    <p class="meta"><a href="/about/">글쓴이 소개</a> · 게시 2026-11-27</p>
+  </aside>
+  <!-- /author-box -->
+</article>
+</main>
+
+<footer class="site-footer"><div class="wrap foot-grid"><div class="foot-brand"><a class="brand" href="/">ML Music Studio</a><p class="foot-tag">서울 용산의 녹음·믹싱·마스터링 스튜디오입니다. 현장에서 쓰는 앱과 웹 도구도 만듭니다.</p></div><div class="foot-col"><p class="foot-h">작업</p><ul class="foot-links"><li><a href="/work/">작업</a></li><li><a href="/about/">소개</a></li></ul></div><div class="foot-col"><p class="foot-h">스튜디오</p><ul class="foot-links"><li><a href="/studio/">녹음실</a></li><li><a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9B%90%ED%9A%A8%EB%A1%9C4%EA%B0%80%20120-3" rel="noopener">오시는 길</a></li></ul></div><div class="foot-col"><p class="foot-h">제품</p><ul class="foot-links"><li><a href="/apps/">앱</a></li><li><a href="/tools/">웹 도구</a></li><li><a href="/plugins/">플러그인</a></li><li><a href="/guides/">가이드</a></li><li><a href="https://software.mlmusicstudio.co.kr/ko/" rel="noopener">제품 사이트(플러그인·구매)</a></li></ul></div><div class="foot-col"><p class="foot-h">문의</p><ul class="foot-links"><li><a href="/contact/">문의 안내</a></li><li><a href="https://open.kakao.com/o/sQhjCeZb" rel="noopener">카카오톡으로 문의</a></li><li><a href="mailto:wa547@hanmail.net">wa547@hanmail.net</a></li><li><a href="https://www.instagram.com/mlmusic_studio/" rel="noopener">Instagram</a></li><li><a href="/privacy/">개인정보처리방침</a></li></ul></div></div><div class="wrap"><p class="copy">© 2026 ML Music Studio</p><p class="biz">상호 엠엘뮤직스튜디오(ML Music Studio) · 대표 이효섭 · 사업자등록번호 163-05-01983 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=1630501983" rel="noopener">[사업자정보 확인]</a> · 통신판매업 신고 제2026-안양동안-1060호 · 주소 경기도 안양시 동안구 · 이메일 wa547@hanmail.net, wa5437@gmail.com</p></div></footer>
+
+</body>
+</html>
