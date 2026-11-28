@@ -419,3 +419,10 @@ html [lang="ko"]{word-break:keep-all;line-break:auto;overflow-wrap:normal;hyphen
   .pics .pic figcaption{width:0;min-width:100%}
   .cards.c3 .stage{height:200px;padding:16px}
 }
+/* 한국어 페이지를 다른 언어 브라우저로 열 때 맨 위 "다른 언어로 보기" 띠 (kit.lang_hint, 11/28) */
+.lang-hint{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 48px 10px 16px;background:var(--soft);border-bottom:1px solid var(--line);color:var(--ink);font-size:15px;line-height:1.5;position:relative;text-align:center}
+.lang-hint[hidden]{display:none}
+.lang-hint p{margin:0}
+.lang-hint a{font-weight:700;white-space:nowrap}
+.lang-hint button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:transparent;color:var(--ink2);font-size:22px;line-height:1;cursor:pointer;border-radius:8px}
+.lang-hint button:hover{color:var(--ink);background:var(--panel)}

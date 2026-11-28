@@ -468,7 +468,7 @@
     if (nav.indexOf('es') === 0) return 'es';
     if (nav.indexOf('zh') === 0) return 'zh';
     if (nav.indexOf('en') === 0) return 'en';
-    return 'ko';
+    return 'en';  // 모르는 언어는 영어로(11/28, 한국어 브라우저는 위에서 ko)
   }
 
   document.addEventListener('DOMContentLoaded', function(){

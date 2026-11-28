@@ -406,7 +406,7 @@
     for (const code of ['ko','ja','de','pt','es','zh','en']) {
       if (nav.indexOf(code) === 0) return code;
     }
-    return 'ko';
+    return 'en';  // 모르는 언어는 영어로(11/28, 한국어 브라우저는 위에서 ko)
   }
 
   document.addEventListener('DOMContentLoaded', function(){

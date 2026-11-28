@@ -196,6 +196,41 @@ def img_attrs(rel_path):
     return f' width="{size[0]}" height="{size[1]}"' if size else ""
 
 
+# 한국어 페이지를 한국어가 아닌 브라우저로 열면 맨 위에 "다른 언어로 보기" 띠를 띄운다(11/28 대표 결정 안 A).
+# 자동으로 옮기지 않는다(검색·한국 사용자에게 영향 없음, 뒤로 가기 꼬임 없음). 브라우저 언어에 맞는 판이 있으면 그 판,
+# 없으면 영어판으로. 닫으면 그 브라우저에서는 다시 안 뜬다.
+LANG_HINT_TEXT = {
+    "en": ("This page is in Korean.", "View in English →"),
+    "ja": ("このページは韓国語です。", "日本語で見る →"),
+    "zh-Hans": ("此页面为韩语。", "查看中文版 →"),
+    "es": ("Esta página está en coreano.", "Ver en español →"),
+    "de": ("Diese Seite ist auf Koreanisch.", "Auf Deutsch ansehen →"),
+    "fr": ("Cette page est en coréen.", "Voir en français →"),
+    "pt-BR": ("Esta página está em coreano.", "Ver em português →"),
+}
+
+
+def lang_hint(lang, alts):
+    if lang != "ko" or "en" not in alts:
+        return ""
+    targets = {code: [alts[code], *LANG_HINT_TEXT[code]] for code in LANG_HINT_TEXT if code in alts}
+    data = json.dumps(targets, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return ('<div class="lang-hint" id="langHint" hidden><p><span id="langHintMsg"></span> '
+            '<a id="langHintLink" href="' + esc(alts["en"]) + '"></a></p>'
+            '<button type="button" id="langHintClose" aria-label="Close">×</button></div>\n'
+            '<script>(function(){try{var T=' + data + ';'
+            'if(localStorage.getItem("langHintClosed"))return;'
+            'var L=((navigator.languages&&navigator.languages[0])||navigator.language||"ko").toLowerCase();'
+            'if(L.indexOf("ko")===0)return;'
+            'var k=L.indexOf("zh")===0?"zh-Hans":L.indexOf("pt")===0?"pt-BR":L.slice(0,2);'
+            'var t=T[k]||T.en;if(!t)return;'
+            'var b=document.getElementById("langHint"),a=document.getElementById("langHintLink");'
+            'document.getElementById("langHintMsg").textContent=t[1];a.textContent=t[2];a.href=t[0];'
+            'a.lang=(T[k]?k:"en");b.lang=a.lang;b.hidden=false;'
+            'document.getElementById("langHintClose").onclick=function(){b.hidden=true;'
+            'try{localStorage.setItem("langHintClosed","1")}catch(e){}};}catch(e){}})();</script>\n')
+
+
 def page(lang, path, title, description, body, alts, extra_head="", noindex=False, ads=False):
     if lang not in LANGS:
         raise ValueError(f"unknown language: {lang}")
@@ -220,5 +255,6 @@ def page(lang, path, title, description, body, alts, extra_head="", noindex=Fals
             f'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
             f'<link href="{FONTS}" rel="stylesheet"><link rel="stylesheet" href="/assets/site.css">\n'
             f'{robots}{ads}{extra_head}\n</head>\n<body>\n'
+            f'{lang_hint(lang, alts)}'
             f'<a class="skip" href="#main"{chrome_lang_attr(lang)}>{esc(t("skip", chrome(lang)))}</a>\n'
             f'{header(lang, alts, path)}\n<main id="main">{body}</main>\n{footer(lang)}\n</body>\n</html>\n')
