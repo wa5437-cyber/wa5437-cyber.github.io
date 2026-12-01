@@ -3,11 +3,11 @@
   "hero_tone": "dark",
   "ko": {
     "title": "플러그인 | ML Music Studio",
-    "description": "Mac용 음악 작업 도구 OneKnob Saturator(AU·VST3·AAX 세츄레이션 플러그인)와 PlugSpot을 곧 판매합니다. 자세한 소개는 제품 사이트에서 볼 수 있습니다.",
+    "description": "Mac용 음악 작업 도구 OneKnob Saturator(AU·VST3·AAX 세츄레이션 플러그인)와 PlugSpot을 판매합니다. 구매와 내려받기는 제품 사이트에서 할 수 있습니다.",
     "kicker": "VST3 · AU · AAX",
     "h1": "플러그인",
-    "pill": "곧 판매",
-    "sub": "데스크톱 DAW에서 쓰는 Mac용 도구입니다. OneKnob Saturator와 PlugSpot은 곧 판매를 시작합니다. 소개와 화면은 제품 사이트에서 볼 수 있습니다.",
+    "pill": "판매 중",
+    "sub": "데스크톱 DAW에서 쓰는 Mac용 도구입니다. OneKnob Saturator와 PlugSpot을 판매합니다. 14일 동안 모든 기능을 써 볼 수 있고, 구매와 내려받기는 제품 사이트에서 합니다.",
     "cta": [
       {
         "text": "제품 사이트 보기",
@@ -25,7 +25,7 @@
     "sections": [
       {
         "type": "cards",
-        "title": "곧 판매",
+        "title": "판매 중",
         "items": [
           {
             "title": "OneKnob Saturator",
@@ -38,7 +38,7 @@
           },
           {
             "title": "PlugSpot",
-            "text": "\"보컬에 프로큐4\"라고 치면 보컬 트랙에 꽂힙니다. Pro Tools, Logic, REAPER, Ableton Live를 위한 Mac 앱입니다.",
+            "text": "\"보컬에 프로큐4\"라고 치면 보컬 트랙에 꽂힙니다. Pro Tools, Logic, REAPER, Ableton Live, Studio Pro 8을 위한 Mac 앱입니다.",
             "href": "https://software.mlmusicstudio.co.kr/ko/plugspot/",
             "img": "/img/products/plugspot.jpg",
             "w": 1120,
@@ -64,9 +64,9 @@
       },
       {
         "type": "prose",
-        "title": "출시 소식",
+        "title": "구매와 내려받기",
         "paragraphs": [
-          "판매가 시작되면 구매와 내려받기는 제품 사이트에서 할 수 있습니다. 출시 소식은 카카오톡 오픈채팅이나 이메일로도 문의해 주세요."
+          "구매와 내려받기는 제품 사이트에서 할 수 있습니다. OneKnob Saturator는 무료판 OKS Free도 있습니다. 궁금한 점은 카카오톡 오픈채팅이나 이메일로 문의해 주세요."
         ],
         "links": [
           {
@@ -79,11 +79,11 @@
   },
   "en": {
     "title": "Plug-ins | ML Music Studio",
-    "description": "OneKnob Saturator (an AU, VST3 and AAX saturation plug-in) and PlugSpot, tools for Mac, go on sale soon. See the product site for details.",
+    "description": "OneKnob Saturator (an AU, VST3 and AAX saturation plug-in) and PlugSpot, tools for Mac, are on sale now. Buy and download them on the product site.",
     "kicker": "VST3 · AU · AAX",
     "h1": "Plug-ins",
-    "pill": "On sale soon",
-    "sub": "Tools for Mac that work with your desktop DAW. OneKnob Saturator and PlugSpot go on sale soon. See the product site for details and screens.",
+    "pill": "On sale now",
+    "sub": "Tools for Mac that work with your desktop DAW. OneKnob Saturator and PlugSpot are on sale now. Try every feature free for 14 days, then buy and download on the product site.",
     "cta": [
       {
         "text": "Visit the product site",
@@ -101,7 +101,7 @@
     "sections": [
       {
         "type": "cards",
-        "title": "On sale soon",
+        "title": "On sale now",
         "items": [
           {
             "title": "OneKnob Saturator",
@@ -114,7 +114,7 @@
           },
           {
             "title": "PlugSpot",
-            "text": "Type a track and a plug-in, and it lands on that track. A Mac app for Pro Tools, Logic, REAPER and Ableton Live.",
+            "text": "Type a track and a plug-in, and it lands on that track. A Mac app for Pro Tools, Logic, REAPER, Ableton Live and Studio Pro 8.",
             "href": "https://software.mlmusicstudio.co.kr/plugspot/",
             "img": "/img/products/plugspot.jpg",
             "w": 1120,
@@ -140,9 +140,9 @@
       },
       {
         "type": "prose",
-        "title": "Release news",
+        "title": "Buy and download",
         "paragraphs": [
-          "Once sales start, you can buy and download on the product site. For release news, you can also ask through the KakaoTalk open chat or by email."
+          "You can buy and download on the product site. OneKnob Saturator also comes in a free version, OKS Free. For questions, use the KakaoTalk open chat or email."
         ],
         "links": [
           {
