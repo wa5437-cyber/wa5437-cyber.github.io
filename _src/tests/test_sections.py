@@ -113,16 +113,17 @@ class PluginsPageTests(unittest.TestCase):
         self.assertNotIn("adsbygoogle", text)       # 넘기기만 하는 페이지에는 광고를 넣지 않는다
         self.assertNotIn("noindex", text)           # 옛 주소의 색인을 새 주소로 넘기려면 noindex 가 없어야 한다
 
-    def test_plugins_is_noindex_without_ads_and_not_in_sitemap(self):
-        self.assertTrue(pages.is_noindex("plugins"))
+    def test_plugins_is_indexable_without_ads_and_in_sitemap(self):
+        # 12/1 판매 시작으로 내용이 채워져 noindex 를 풀었다(12/3 마케팅부).
+        self.assertFalse(pages.is_noindex("plugins"))
         for lang in ("ko", "en"):
             _, html = pages.simple_page(lang, "plugins")
-            self.assertIn('<meta name="robots" content="noindex,follow">', html)
+            self.assertNotIn('name="robots"', html)
             self.assertNotIn("adsbygoogle", html)
             self.assertIn('rel="canonical"', html)
         sm = (pages.ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertNotIn("/plugins/<", sm)
-        self.assertNotIn("/en/plugins/<", sm)
+        self.assertIn("/plugins/<", sm)
+        self.assertIn("/en/plugins/<", sm)
 
     def test_other_pages_stay_indexable_without_ads(self):
         for name in ("studio", "about", "contact", "privacy"):
@@ -134,10 +135,11 @@ class PluginsPageTests(unittest.TestCase):
                 self.assertIn('name="google-adsense-account"', html, (lang, name))
 
     def test_noindex_flag_is_top_level_and_shared_by_both_languages(self):
-        d = pages.load_page("plugins")
-        self.assertIs(d["noindex"], True)
-        self.assertNotIn("noindex", d["ko"])
-        self.assertNotIn("noindex", d["en"])
+        # noindex 는 쓰더라도 최상위에만 둔다(한·영이 따로 갈리지 않게).
+        for f in sorted((pages.ROOT / "_src" / "content" / "pages").glob("*.json")):
+            d = pages.load_page(f.stem)
+            for lang in ("ko", "en"):
+                self.assertNotIn("noindex", d.get(lang, {}), (f.stem, lang))
 
     def test_about_profile_page_json_ld(self):
         import json, re
@@ -363,7 +365,9 @@ class SitemapAndBuildTests(unittest.TestCase):
     def test_build_all_writes_noindex_page_but_keeps_it_out_of_sitemap(self):
         with tempfile.TemporaryDirectory() as d:
             (pathlib.Path(d) / "sitemap.xml").write_text("<urlset>\n</urlset>\n", encoding="utf-8")
-            with mock.patch.object(pages, "SIMPLE_PAGES", ("plugins", "studio")):
+            # plugins 는 12/3 에 noindex 를 풀었다. 장치 자체는 남겨 두므로 플래그를 흉내 내 시험한다.
+            with mock.patch.object(pages, "SIMPLE_PAGES", ("plugins", "studio")), \
+                 mock.patch.object(pages, "is_noindex", lambda name: name == "plugins"):
                 pages.build_all(d)
             t = (pathlib.Path(d) / "sitemap.xml").read_text(encoding="utf-8")
             self.assertTrue((pathlib.Path(d) / "plugins" / "index.html").exists())
