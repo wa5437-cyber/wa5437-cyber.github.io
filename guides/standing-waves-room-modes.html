@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="naver-site-verification" content="47461b4d6caa40f7468eb8d719005d01d284c880">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>정재파와 룸 모드 — 축파·접선파·경사파와 주파수 계산 | ML Music Studio</title>
+<meta name="description" content="마주 보는 두 벽 사이에서 생기는 정재파(정상파)의 원리, f = c ÷ 2L 계산, 직육면체 방의 축파·접선파·경사파 공식과 예시 표, 저음흡음체·확산판 대책과 시험 혼동 포인트를 정리했습니다.">
+<link rel="canonical" href="https://mlmusicstudio.co.kr/guides/standing-waves-room-modes.html">
+<meta name="theme-color" content="#f4f5f3">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ML Music Studio">
+<meta property="og:url" content="https://mlmusicstudio.co.kr/guides/standing-waves-room-modes.html">
+<meta property="og:title" content="정재파와 룸 모드 — 축파·접선파·경사파와 주파수 계산">
+<meta property="og:description" content="정재파 원리, f = c ÷ 2L, 방 치수별 축파·접선파·경사파 표와 대책.">
+<meta property="og:image" content="https://mlmusicstudio.co.kr/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/guide.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2274337627237362" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "정재파와 룸 모드 — 축파·접선파·경사파와 주파수 계산",
+  "description": "평행한 벽 사이 정재파의 원리와 주파수 계산, 직육면체 방의 룸 모드 세 종류와 줄이는 방법.",
+  "inLanguage": "ko",
+  "image": "https://mlmusicstudio.co.kr/og-image.png",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "author": { "@type": "Person", "name": "이효섭", "url": "https://mlmusicstudio.co.kr/about/" },
+  "publisher": { "@type": "Organization", "name": "ML Music Studio", "logo": { "@type": "ImageObject", "url": "https://mlmusicstudio.co.kr/og-image.png" } },
+  "mainEntityOfPage": "https://mlmusicstudio.co.kr/guides/standing-waves-room-modes.html"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header"><div class="wrap bar"><a class="brand" href="/">ML Music Studio</a><nav class="site-nav" aria-label="주 메뉴"><details class="menu"><summary>메뉴</summary><ul class="nav"><li><a href="/work/">작업</a></li><li><a href="/studio/">녹음실</a></li><li><a href="/apps/">앱</a></li><li><a href="/tools/">웹 도구</a></li><li><a href="/plugins/">플러그인</a></li><li><a href="/guides/" aria-current="page">가이드</a></li></ul></details><ul class="nav nav-wide"><li><a href="/work/">작업</a></li><li><a href="/studio/">녹음실</a></li><li><a href="/apps/">앱</a></li><li><a href="/tools/">웹 도구</a></li><li><a href="/plugins/">플러그인</a></li><li><a href="/guides/" aria-current="page">가이드</a></li></ul></nav></div></header>
+
+<main class="wrap" id="main" tabindex="-1">
+<article class="article">
+  <div class="crumb"><a href="/guides/">가이드</a> / 도구 가이드</div>
+  <h1>정재파와 룸 모드 — 축파·접선파·경사파</h1>
+  <div class="meta">도구 가이드 · 약 5분</div>
+
+  <p class="lede">작은 방에서 저음이 자리마다 들쭉날쭉한 가장 큰 원인은 정재파(standing wave, 정상파)입니다. 평행한 면 사이를 오가는 소리가 특정 주파수에서 겹쳐 고정된 무늬를 만들기 때문인데, 그 주파수는 방 치수만 알면 미리 계산할 수 있습니다.</p>
+
+  <h2>정재파가 생기는 조건</h2>
+  <p>반사가 잘 되는 두 면이 평행하게 마주 보면, 나가는 파와 되돌아오는 파가 같은 경로에서 계속 겹칩니다. 왕복 거리와 파장이 맞아떨어지는 주파수에서는 음압이 0에 가까운 마디(node)와 가장 큰 배(antinode)가 제자리에 고정되고, 이것이 정재파입니다. 조건이 맞지 않는 나머지 주파수는 진행파로 남아 상대적으로 빨리 사라집니다.</p>
+  <div class="formula">
+    f<sub>n</sub> = n × c ÷ (2 × L)      (c = 음속 약 340 m/s, L = 두 면 사이 거리, n = 1, 2, 3 …)
+  </div>
+  <div class="example">
+    <h3>계산 예시 — 두 면 사이 1.7 m와 3.4 m</h3>
+    <p>1.7 m라면 340 ÷ 3.4 = <strong>100 Hz</strong>가 기본이고 200·300·400 Hz가 이어집니다. 3.4 m라면 340 ÷ 6.8 = <strong>50 Hz</strong>, 이어서 100·150·200 Hz입니다. 거리가 두 배가 되면 기본 주파수는 절반으로 내려갑니다.</p>
+  </div>
+
+  <h2>직육면체 방의 세 가지 룸 모드</h2>
+  <p>실제 방에는 마주 보는 면이 전후·좌우·상하 세 쌍 있습니다. 정재파는 한 쌍 사이에서만이 아니라 네 면, 여섯 면을 차례로 거치는 경로에서도 생깁니다. 무대예술전문인 표준교재는 관여하는 면의 수로 이름을 나눕니다.</p>
+  <table class="data">
+<tr><th>이름</th><th>관여하는 면</th><th>세기(축파 기준, 교재 설명)</th></tr>
+<tr><td>축파(axial)</td><td>마주 보는 2면</td><td>가장 큼</td></tr>
+<tr><td>접선파(tangential)</td><td>4면</td><td>약 1/2</td></tr>
+<tr><td>경사파(oblique)</td><td>6면 모두</td><td>약 1/4</td></tr>
+  </table>
+  <p>세 종류를 한꺼번에 구하는 일반식은 다음과 같습니다. 정수 하나만 0이 아니면 축파, 둘이면 접선파, 셋 모두면 경사파입니다.</p>
+  <div class="formula">
+    f = (c ÷ 2) × √[(n<sub>x</sub>÷L<sub>x</sub>)² + (n<sub>y</sub>÷L<sub>y</sub>)² + (n<sub>z</sub>÷L<sub>z</sub>)²]
+  </div>
+
+  <h2>예시 표 — 5 m × 3.4 m × 2.5 m 방</h2>
+  <table class="data">
+<tr><th>주파수</th><th>(n<sub>x</sub>, n<sub>y</sub>, n<sub>z</sub>)</th><th>종류</th></tr>
+<tr><td>34.0 Hz</td><td>(1, 0, 0)</td><td>축파 — 길이 5 m</td></tr>
+<tr><td>50.0 Hz</td><td>(0, 1, 0)</td><td>축파 — 폭 3.4 m</td></tr>
+<tr><td>60.5 Hz</td><td>(1, 1, 0)</td><td>접선파</td></tr>
+<tr><td>68.0 Hz</td><td>(0, 0, 1)과 (2, 0, 0)</td><td>축파 두 개가 겹침</td></tr>
+<tr><td>76.0 Hz</td><td>(1, 0, 1)</td><td>접선파</td></tr>
+<tr><td>91.0 Hz</td><td>(1, 1, 1)</td><td>경사파(가장 낮은 것)</td></tr>
+  </table>
+  <p>가장 낮은 룸 모드는 언제나 가장 긴 치수가 만드는 축파입니다. 68 Hz처럼 서로 다른 모드가 같은 주파수에 겹치면 그 음이 특히 두드러지기 쉬워서, 방 치수끼리 정수배 관계가 되지 않게 설계하는 이유가 여기에 있습니다. 주파수와 파장 환산은 <a class="inline" href="/guides/frequency-and-wavelength.html">주파수와 파장 계산</a>에서 이어서 볼 수 있습니다.</p>
+
+  <h2>줄이는 방법</h2>
+  <ul>
+    <li><strong>저음흡음체(베이스 트랩)</strong> — 헬름홀츠 공명기 원리 등으로 문제 대역의 저음을 흡수합니다.</li>
+    <li><strong>음향확산판(디퓨저)</strong> — 반사를 여러 방향으로 흩어 한 경로로만 왕복하지 않게 합니다.</li>
+    <li><strong>평행면 피하기</strong> — 벽이나 천장을 비스듬히 만들어 마주 보는 면을 없앱니다.</li>
+    <li><strong>자리 고르기</strong> — 단단한 벽면에서는 축파 음압이 최대라 벽에 붙은 자리는 저음이 부풀고, 방 길이의 정확한 한가운데는 첫 번째 축파의 마디라 그 주파수가 빠집니다.</li>
+  </ul>
+
+  <h2>시험에서 자주 헷갈리는 점</h2>
+  <ul>
+    <li><strong>벽 재질과 무관하다고 본다.</strong> 반사가 강한 딱딱한 면일수록 정재파가 오래 유지됩니다. 벽을 더 단단하게 바꾸는 것은 대책이 아닙니다.</li>
+    <li><strong>면의 수와 이름을 섞는다.</strong> 2면 축파, 4면 접선파, 6면 경사파 순서입니다.</li>
+    <li><strong>파장을 거리와 같게 잡는다.</strong> 기본 정재파의 파장은 두 면 사이 거리의 두 배입니다. 거리 3.4 m에서 100 Hz가 아니라 50 Hz가 기본인 이유입니다.</li>
+  </ul>
+
+  <div class="callout">
+    <div class="ico">🎛️</div>
+    <div class="body">
+      <b>신호 발생기</b>
+      <p>30~150 Hz 사인파를 작은 볼륨으로 틀고 방 안을 천천히 걸어 보세요. 계산한 주파수 근처에서 저음이 커지고 빠지는 자리를 직접 찾을 수 있습니다.</p>
+      <a href="/generator.html">▸ 신호 발생기 열기</a>
+    </div>
+  </div>
+
+  <div class="related">
+    <h2>이어서 읽기</h2>
+    <a href="/guides/frequency-and-wavelength.html">주파수와 파장 계산 — 저역 룸모드·베이스트랩·마이크 위치 <span>· 도구 가이드</span></a>
+    <a href="/guides/rt60-reverberation-time.html">RT60·잔향시간 이해와 계산 — 사빈 공식과 목표값 <span>· 도구 가이드</span></a>
+    <a href="/guides/phase-interference-comb-filter.html">위상 간섭과 콤필터 — 시간차가 만드는 빗살 모양 주파수 특성 <span>· 도구 가이드</span></a>
+    <a href="/guides/">가이드 전체 보기 <span>· ML Music Studio</span></a>
+  </div>
+
+  <!-- author-box -->
+  <aside class="author-box" aria-label="글쓴이">
+    <div class="who"><strong>이효섭</strong> · 사운드 엔지니어</div>
+    <p>ML Music Studio를 운영하며, 현장에서 쓰는 앱과 웹 도구를 만듭니다.</p>
+    <p class="meta"><a href="/about/">글쓴이 소개</a> · 게시 2026-12-04</p>
+  </aside>
+  <!-- /author-box -->
+</article>
+</main>
+
+<footer class="site-footer"><div class="wrap foot-grid"><div class="foot-brand"><a class="brand" href="/">ML Music Studio</a><p class="foot-tag">서울 용산의 녹음·믹싱·마스터링 스튜디오입니다. 현장에서 쓰는 앱과 웹 도구도 만듭니다.</p></div><div class="foot-col"><p class="foot-h">작업</p><ul class="foot-links"><li><a href="/work/">작업</a></li><li><a href="/about/">소개</a></li></ul></div><div class="foot-col"><p class="foot-h">스튜디오</p><ul class="foot-links"><li><a href="/studio/">녹음실</a></li><li><a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9B%90%ED%9A%A8%EB%A1%9C4%EA%B0%80%20120-3" rel="noopener">오시는 길</a></li></ul></div><div class="foot-col"><p class="foot-h">제품</p><ul class="foot-links"><li><a href="/apps/">앱</a></li><li><a href="/tools/">웹 도구</a></li><li><a href="/plugins/">플러그인</a></li><li><a href="/guides/">가이드</a></li><li><a href="https://software.mlmusicstudio.co.kr/ko/" rel="noopener">제품 사이트(플러그인·구매)</a></li></ul></div><div class="foot-col"><p class="foot-h">문의</p><ul class="foot-links"><li><a href="/contact/">문의 안내</a></li><li><a href="https://open.kakao.com/o/sQhjCeZb" rel="noopener">카카오톡으로 문의</a></li><li><a href="mailto:wa547@hanmail.net">wa547@hanmail.net</a></li><li><a href="https://www.instagram.com/mlmusic_studio/" rel="noopener">Instagram</a></li><li><a href="/privacy/">개인정보처리방침</a></li></ul></div></div><div class="wrap"><p class="copy">© 2026 ML Music Studio</p><p class="biz">상호 엠엘뮤직스튜디오(ML Music Studio) · 대표 이효섭 · 사업자등록번호 163-05-01983 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=1630501983" rel="noopener">[사업자정보 확인]</a> · 통신판매업 신고 제2026-안양동안-1060호 · 주소 경기도 안양시 동안구 · 이메일 wa547@hanmail.net, wa5437@gmail.com</p></div></footer>
+
+</body>
+</html>
