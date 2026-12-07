@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="naver-site-verification" content="47461b4d6caa40f7468eb8d719005d01d284c880">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MixTalk — 사용법 · 지원 · 개인정보처리방침 | ML Music Studio</title>
+<meta name="description" content="MixTalk — iPad·Mac으로 디지털 믹싱 콘솔을 화면·말·글로 다루는 앱. 지원 콘솔, 무료·Pro 안내, 개인정보처리방침.">
+<link rel="canonical" href="https://mlmusicstudio.co.kr/mixtalk_legal.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* 사이트(index.html)와 같은 색·폰트를 쓴다 — 따로 떠 있는 페이지처럼
+     보이면 사용자가 여기가 같은 곳인지 알 수 없다. */
+  :root{
+    --bg:#faf8f3;
+    --bg-alt:#f1ede3;
+    --panel:#ffffff;
+    --line: rgba(30,26,20,0.11);
+    --line-strong: rgba(30,26,20,0.22);
+    --teal:#2f6d4c;
+    --blue:#33587a;
+    --amber:#9c6b17;
+    --text-primary:#221f1a;
+    --text-secondary:#5c574c;
+    --text-tertiary:#8c8677;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--bg); color:var(--text-primary);
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.7;
+  }
+  h1,h2,h3,h4{ font-family:'Space Grotesk','Inter',sans-serif; margin:0; letter-spacing:-0.01em; }
+  a{ color:var(--blue); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  .wrap{ max-width:1000px; margin:0 auto; padding:0 28px; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  nav{
+    position:sticky; top:0; z-index:50; backdrop-filter:blur(14px);
+    background:rgba(250,248,243,0.86); border-bottom:1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px; }
+  .brand{ display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px; color:var(--text-primary); }
+  .brand .mark{
+    width:28px; height:28px; border-radius:8px; background:var(--panel);
+    border:1px solid var(--line-strong); display:flex; align-items:center;
+    justify-content:center; gap:2px;
+  }
+  .brand .mark span{ width:3px; border-radius:2px; background:linear-gradient(180deg, var(--teal), var(--blue)); }
+  .brand .mark span:nth-child(1){ height:9px; }
+  .brand .mark span:nth-child(2){ height:15px; }
+  .brand .mark span:nth-child(3){ height:6px; }
+  nav .links{ display:flex; gap:22px; font-size:13.5px; color:var(--text-secondary); }
+  nav .links a{ color:var(--text-secondary); }
+  nav .links a:hover{ color:var(--text-primary); text-decoration:none; }
+  @media (max-width:720px){ nav .links a.hide-sm{ display:none; } }
+
+  header.hero{ padding:64px 0 28px; }
+  .kicker{
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--amber); margin-bottom:12px;
+  }
+  header.hero h1{ font-size:36px; margin-bottom:12px; }
+  header.hero p{ color:var(--text-secondary); font-size:16px; max-width:70ch; margin:0; }
+  .jump{
+    display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;
+  }
+  .jump a{
+    font-size:13px; padding:8px 14px; border-radius:100px;
+    border:1px solid var(--line-strong); color:var(--text-secondary); background:var(--panel);
+  }
+  .jump a:hover{ color:var(--text-primary); text-decoration:none; background:var(--bg-alt); }
+
+  main{ padding:24px 0 96px; }
+  section{ margin-bottom:72px; scroll-margin-top:84px; }
+  section > h2{ font-size:26px; margin-bottom:8px; }
+  section > .lede{ color:var(--text-secondary); margin:0 0 28px; max-width:74ch; }
+
+  .step{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    padding:24px; margin-bottom:20px;
+  }
+  .step h3{ font-size:18px; margin-bottom:8px; display:flex; align-items:center; gap:10px; }
+  .step h3 .num{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600;
+    width:26px; height:26px; border-radius:8px; background:var(--bg-alt);
+    color:var(--amber); display:inline-flex; align-items:center; justify-content:center;
+    border:1px solid var(--line);
+  }
+  .step p{ color:var(--text-secondary); margin:0 0 10px; }
+  .step ul{ color:var(--text-secondary); margin:10px 0 0; padding-left:20px; }
+  .step li{ margin-bottom:6px; }
+  .step img{
+    display:block; width:100%; height:auto; margin-top:16px;
+    border-radius:12px; border:1px solid var(--line);
+  }
+  .step img.phone{ max-width:300px; }
+  .tip{
+    margin-top:14px; padding:12px 14px; border-radius:10px;
+    background:var(--bg-alt); border:1px solid var(--line);
+    font-size:14px; color:var(--text-secondary);
+  }
+  .tip b{ color:var(--text-primary); }
+  kbd{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px;
+    padding:2px 7px; border-radius:6px; background:var(--panel);
+    border:1px solid var(--line-strong); box-shadow:0 1px 0 var(--line-strong);
+    color:var(--text-primary);
+  }
+
+  .faq{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:6px 24px; }
+  .faq details{ border-bottom:1px solid var(--line); padding:18px 0; }
+  .faq details:last-child{ border-bottom:none; }
+  .faq summary{
+    cursor:pointer; font-weight:600; font-size:15.5px; list-style:none;
+    display:flex; justify-content:space-between; gap:16px; align-items:flex-start;
+  }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq summary::after{ content:"+"; color:var(--text-tertiary); font-family:'IBM Plex Mono',monospace; }
+  .faq details[open] summary::after{ content:"−"; }
+  .faq details p{ color:var(--text-secondary); margin:10px 0 0; font-size:15px; }
+
+  .policy h3{ font-size:17px; margin:28px 0 8px; }
+  .policy p{ color:var(--text-secondary); margin:0 0 10px; }
+  .policy ul{ color:var(--text-secondary); padding-left:20px; margin:8px 0 14px; }
+
+  .contact{
+    background:var(--panel); border:1px solid var(--line-strong); border-radius:16px;
+    padding:24px; text-align:center; margin-top:28px;
+  }
+  .contact p{ margin:0 0 10px; color:var(--text-secondary); }
+  .contact a{ font-weight:600; font-size:16px; }
+
+  footer{ border-top:1px solid var(--line); padding:28px 0; color:var(--text-tertiary); font-size:13px; }
+  footer .wrap{ display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; }
+
+  /* ---------- 언어 스위처 (사이트와 같은 모양) ---------- */
+  .lang-switch{ position:relative; }
+  .lang-switch-btn{
+    display:flex; align-items:center; gap:6px; font-family:'IBM Plex Mono',monospace; font-size:12.5px;
+    color:var(--text-secondary); background:var(--panel); border:1px solid var(--line);
+    border-radius:100px; padding:8px 14px; cursor:pointer;
+  }
+  .lang-switch-btn:hover{ color:var(--text-primary); background:var(--bg-alt); }
+  .lang-switch-menu{
+    position:absolute; top:calc(100% + 8px); right:0; min-width:160px;
+    background:var(--panel); border:1px solid var(--line-strong); border-radius:12px;
+    box-shadow:0 12px 30px rgba(30,26,20,0.14); padding:6px; z-index:60;
+    opacity:0; transform:scale(0.95) translateY(-4px); pointer-events:none; visibility:hidden;
+    transition:opacity 160ms var(--ease-out), transform 160ms var(--ease-out), visibility 160ms;
+  }
+  .lang-switch-menu.open{ opacity:1; transform:scale(1) translateY(0); pointer-events:auto; visibility:visible; }
+  .lang-switch-menu button{
+    display:block; width:100%; text-align:left; background:none; border:none; cursor:pointer;
+    font-size:13.5px; color:var(--text-secondary); padding:9px 12px; border-radius:8px;
+    font-family:inherit;
+  }
+  .lang-switch-menu button:hover{ background:var(--bg-alt); color:var(--text-primary); }
+  .lang-switch-menu button.active{ color:var(--text-primary); font-weight:600; }
+
+  .shots{ display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap; margin-top:16px; }
+  .shots figure{ margin:0; flex:1 1 320px; min-width:0; }
+  .shots figure.narrow{ flex:0 1 220px; }
+  .shots img{ margin-top:0; }
+  .shots figcaption{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--text-tertiary); margin-top:8px;
+  }
+  .acc{ width:100%; border-collapse:collapse; font-size:14.5px; }
+  .acc th,.acc td{ text-align:left; vertical-align:top; padding:12px 10px; border-bottom:1px solid var(--line); }
+  .acc th{ width:32%; color:var(--text-primary); font-weight:600; }
+  .acc td{ color:var(--text-secondary); }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="/"><span class="mark"><span></span><span></span><span></span></span>ML MUSIC STUDIO</a>
+<div class="links"><a href="/apps/">Apps</a> <a href="/policy.html#policy" class="hide-sm" data-i18n="nav_policy">전체 방침</a></div>
+<div class="lang-switch" id="langSwitch"><button class="lang-switch-btn" id="langSwitchBtn" type="button" aria-haspopup="true" aria-expanded="false">🌐 <span id="langSwitchLabel">한국어</span> ▾</button>
+<div class="lang-switch-menu" id="langSwitchMenu"><button type="button" data-lang-btn="ko">🇰🇷 한국어</button><button type="button" data-lang-btn="en">🇺🇸 English</button></div></div>
+</div></nav>
+<header class="hero"><div class="wrap">
+<div class="kicker">MixTalk</div>
+<h1 data-i18n="hero_title">사용법 · 지원</h1>
+<p data-i18n="hero_desc">iPad·Mac으로 디지털 믹싱 콘솔을 화면 터치, 말, 글로 다루는 앱입니다. 같은 네트워크의 콘솔에 직접 연결하고, 말소리와 명령은 기기 안에서만 처리합니다.</p>
+<div class="jump"><a href="#start" data-i18n="jump_start">시작하기</a><a href="#consoles" data-i18n="jump_consoles">지원 콘솔</a><a href="#pricing" data-i18n="jump_pricing">무료 · Pro</a><a href="#privacy" data-i18n="jump_privacy">개인정보처리방침</a><a href="#contact" data-i18n="jump_contact">문의</a></div>
+</div></header>
+<main><div class="wrap">
+<section id="start"><h2 data-i18n="start_h2">시작하기</h2>
+<p class="lede" data-i18n="start_p" data-i18n-html="true">① iPad(또는 Mac)와 콘솔을 같은 네트워크(Wi-Fi 또는 유선 공유기)에 둡니다. ② 앱에서 <b>콘솔 찾기</b>를 누르거나 콘솔 IP를 넣습니다. ③ 연결되면 페이더·EQ·다이내믹스·센드·라우팅을 화면에서 바로 다루고, 마이크 버튼이나 글 입력으로 "보컬 3 dB 올려" 같은 명령을 씁니다. 콘솔이 없으면 <b>데모</b>로 모든 기능을 먼저 써 볼 수 있습니다.</p>
+<p data-i18n="safe_p" data-i18n-html="true">안전: 팬텀(48V)은 말·글 명령으로는 켜고 끄지 않습니다. 화면에서 바꿀 때는 잘못 누르지 않도록 길게 눌러야 합니다. 헤드앰프 게인·트림·로우컷은 다른 값처럼 바꿀 수 있고, 되돌리기로 되돌릴 수 있습니다.</p>
+</section>
+<section id="consoles"><h2 data-i18n="cs_h2">지원 콘솔</h2>
+<p class="lede" data-i18n="cs_p" data-i18n-html="true">Behringer X32·M32 계열, WING, X-Air·XR·MR 계열 / Yamaha TF·CL·QL·DM3·DM7·DM5·RIVAGE PM / Allen & Heath Qu·Qu-5/6/7·CQ·SQ·Avantis·dLive / Soundcraft Ui12·Ui16·Ui24R. 일부 기종은 실기 확인 전이라 앱에서 "실험적"으로 표시됩니다. 제품명은 각 회사의 상표이며 MixTalk은 이들 회사와 관계가 없습니다.</p>
+</section>
+<section id="pricing"><h2 data-i18n="pr_h2">무료 · Pro</h2>
+<p class="lede" data-i18n="pr_p" data-i18n-html="true"><b>무료:</b> 데모의 모든 기능 + 실제 콘솔 보기(값 바꾸기는 잠김). <b>Pro:</b> 실제 콘솔의 값을 화면·말·글로 바꾸기. 평생권 한 번 결제로 같은 Apple 계정의 iPad와 Mac에서 함께 씁니다. 가격은 나라마다 App Store에 표시됩니다. 기기를 바꾸면 앱에서 <b>구매 복원</b>을 누르세요.</p>
+</section>
+<section id="privacy" class="policy"><h2 data-i18n="pv_h2">개인정보처리방침</h2>
+<p class="lede mono" style="font-size:13px;" data-i18n="pv_date">최종 수정일: 2026년 12월 7일</p>
+<h3 data-i18n="pv_s_h">적용 범위</h3>
+<p data-i18n="pv_s_p" data-i18n-html="true">이 방침은 iPad·Mac 앱 <strong>MixTalk</strong>에 적용됩니다. ML Music Studio의 다른 앱과 웹사이트는 <a href="/policy.html#policy">사이트의 전체 개인정보처리방침</a>을 보세요.</p>
+<h3 data-i18n="pv_c_h">수집하는 정보</h3>
+<p data-i18n="pv_c_p" data-i18n-html="true"><strong>운영자는 MixTalk을 통해 어떤 개인정보도 수집·저장하지 않으며, 운영자의 서버로 보내지도 않습니다.</strong> 회원가입·로그인이 없고, 분석 도구, 광고, 추적 기능이 없습니다.</p>
+<h3 data-i18n="pv_v_h">말소리와 명령</h3>
+<p data-i18n="pv_v_p" data-i18n-html="true">마이크로 받은 말소리는 Apple의 <strong>기기 안 음성 인식</strong>으로 글로 바뀌고, 소리와 글은 기기 밖으로 나가지 않으며 저장하지 않습니다. iPad에서 소리 크기·하울링을 잴 때도 소리는 기기 안에서만 처리됩니다. 음성 인식용 언어 자료가 기기에 없으면 Apple이 처음 한 번 내려받을 수 있습니다.</p>
+<h3 data-i18n="pv_n_h">콘솔 연결</h3>
+<p data-i18n="pv_n_p" data-i18n-html="true">앱은 같은 네트워크의 믹싱 콘솔하고만 직접 통신합니다(값 읽기·쓰기, 미터). 운영자나 제3자의 서버를 거치지 않습니다.</p>
+<h3 data-i18n="pv_d_h">기기에 저장되는 것</h3>
+<p data-i18n="pv_d_p" data-i18n-html="true">최근 연결한 콘솔 주소, 앱 설정, 사용자가 저장한 준비 파일·프리셋. 이 정보는 기기 안에만 있고, 앱을 지우면 함께 지워집니다.</p>
+<h3 data-i18n="pv_p_h">요청하는 권한</h3>
+<p data-i18n="pv_p_p" data-i18n-html="true"><strong>로컬 네트워크:</strong> 콘솔을 찾고 연결하기 위해. <strong>마이크·음성 인식:</strong> 말로 명령하고 인식을 점검하기 위해(iPad에서는 소리 크기·하울링 측정에도). 권한을 거부해도 화면 조작과 글 명령은 그대로 쓸 수 있습니다.</p>
+<h3 data-i18n="pv_b_h">결제</h3>
+<p data-i18n="pv_b_p" data-i18n-html="true">Pro는 Apple의 인앱결제로 처리됩니다. 카드 등 결제 정보는 Apple이 처리하며 운영자는 받지 않습니다.</p>
+<h3 data-i18n="pv_t_h">제3자 공유</h3>
+<p data-i18n="pv_t_p" data-i18n-html="true">운영자가 수집하는 정보가 없으므로 제3자에게 제공하는 정보도 없고, 앱 안에 광고나 제휴 링크가 없습니다.</p>
+<h3 data-i18n="pv_k_h">어린이</h3>
+<p data-i18n="pv_k_p" data-i18n-html="true">MixTalk은 어린이를 대상으로 하지 않으며, 어린이의 정보를 따로 수집하지 않습니다.</p>
+<h3 data-i18n="pv_x_h">변경 사항</h3>
+<p data-i18n="pv_x_p" data-i18n-html="true">방침이 바뀌면 이 페이지에 반영하고 위의 최종 수정일을 갱신합니다.</p>
+</section>
+<section id="contact"><h2 data-i18n="ct_h2">문의</h2>
+<div class="contact"><p data-i18n="ct_p">버그·기능 제안 모두 환영합니다. App Store 결제 환불은 Apple(reportaproblem.apple.com)에 요청하시고, 도움이 필요하면 문의해 주세요. 콘솔 기종·펌웨어 버전과 iPad·Mac 기종을 적어 주시면 빠르게 답합니다.</p><a href="mailto:wa547@hanmail.net">wa547@hanmail.net</a></div>
+</section>
+</div></main>
+<footer><div class="wrap"><span>© 2026 ML Music Studio</span><span><a href="/">mlmusicstudio.co.kr</a> · <a href="/policy.html#policy" data-i18n="footer_policy">전체 개인정보처리방침</a></span></div></footer>
+<script>
+  const I18N = {"nav_policy": {"ko": "전체 방침", "en": "Site policy"}, "hero_title": {"ko": "사용법 · 지원", "en": "How to use · Support"}, "hero_desc": {"ko": "iPad·Mac으로 디지털 믹싱 콘솔을 화면 터치, 말, 글로 다루는 앱입니다. 같은 네트워크의 콘솔에 직접 연결하고, 말소리와 명령은 기기 안에서만 처리합니다.", "en": "An iPad and Mac app for controlling digital mixing consoles by touch, voice and text. It connects directly to the console on your local network, and your voice and commands are processed only on the device."}, "jump_start": {"ko": "시작하기", "en": "Getting started"}, "jump_consoles": {"ko": "지원 콘솔", "en": "Supported consoles"}, "jump_pricing": {"ko": "무료 · Pro", "en": "Free · Pro"}, "jump_privacy": {"ko": "개인정보처리방침", "en": "Privacy policy"}, "jump_contact": {"ko": "문의", "en": "Contact"}, "start_h2": {"ko": "시작하기", "en": "Getting started"}, "start_p": {"ko": "① iPad(또는 Mac)와 콘솔을 같은 네트워크(Wi-Fi 또는 유선 공유기)에 둡니다. ② 앱에서 <b>콘솔 찾기</b>를 누르거나 콘솔 IP를 넣습니다. ③ 연결되면 페이더·EQ·다이내믹스·센드·라우팅을 화면에서 바로 다루고, 마이크 버튼이나 글 입력으로 \"보컬 3 dB 올려\" 같은 명령을 씁니다. 콘솔이 없으면 <b>데모</b>로 모든 기능을 먼저 써 볼 수 있습니다.", "en": "1) Put the iPad (or Mac) and the console on the same network (Wi-Fi or a wired router). 2) Tap <b>Find console</b> or enter the console's IP address. 3) Once connected, work faders, EQ, dynamics, sends and routing on screen, or use the mic button or text box for commands like \"vocal up 3 dB\". No console nearby? Try every feature first in <b>Demo</b>."}, "safe_p": {"ko": "안전: 팬텀(48V)은 말·글 명령으로는 켜고 끄지 않습니다. 화면에서 바꿀 때는 잘못 누르지 않도록 길게 눌러야 합니다. 헤드앰프 게인·트림·로우컷은 다른 값처럼 바꿀 수 있고, 되돌리기로 되돌릴 수 있습니다.", "en": "Safety: phantom power (48V) is never switched by voice or text commands. On screen it needs a long press so it can't be changed by accident. Headamp gain, trim and low-cut change like any other value and can be undone."}, "cs_h2": {"ko": "지원 콘솔", "en": "Supported consoles"}, "cs_p": {"ko": "Behringer X32·M32 계열, WING, X-Air·XR·MR 계열 / Yamaha TF·CL·QL·DM3·DM7·DM5·RIVAGE PM / Allen & Heath Qu·Qu-5/6/7·CQ·SQ·Avantis·dLive / Soundcraft Ui12·Ui16·Ui24R. 일부 기종은 실기 확인 전이라 앱에서 \"실험적\"으로 표시됩니다. 제품명은 각 회사의 상표이며 MixTalk은 이들 회사와 관계가 없습니다.", "en": "Behringer X32/M32 family, WING, X-Air/XR/MR family / Yamaha TF, CL, QL, DM3, DM7, DM5, RIVAGE PM / Allen & Heath Qu, Qu-5/6/7, CQ, SQ, Avantis, dLive / Soundcraft Ui12, Ui16, Ui24R. Some models are marked \"experimental\" in the app until confirmed on real hardware. Product names are trademarks of their owners; MixTalk is not affiliated with them."}, "pr_h2": {"ko": "무료 · Pro", "en": "Free · Pro"}, "pr_p": {"ko": "<b>무료:</b> 데모의 모든 기능 + 실제 콘솔 보기(값 바꾸기는 잠김). <b>Pro:</b> 실제 콘솔의 값을 화면·말·글로 바꾸기. 평생권 한 번 결제로 같은 Apple 계정의 iPad와 Mac에서 함께 씁니다. 가격은 나라마다 App Store에 표시됩니다. 기기를 바꾸면 앱에서 <b>구매 복원</b>을 누르세요.", "en": "<b>Free:</b> everything in Demo, plus viewing a real console (changes are locked). <b>Pro:</b> change values on a real console by touch, voice and text. One-time Lifetime purchase, usable on both iPad and Mac with the same Apple Account. Prices are shown in the App Store for your country. On a new device, tap <b>Restore Purchases</b> in the app."}, "pv_h2": {"ko": "개인정보처리방침", "en": "Privacy policy"}, "pv_date": {"ko": "최종 수정일: 2026년 12월 7일", "en": "Last updated: December 7, 2026"}, "pv_s_h": {"ko": "적용 범위", "en": "Scope"}, "pv_s_p": {"ko": "이 방침은 iPad·Mac 앱 <strong>MixTalk</strong>에 적용됩니다. ML Music Studio의 다른 앱과 웹사이트는 <a href=\"/policy.html#policy\">사이트의 전체 개인정보처리방침</a>을 보세요.", "en": "This policy applies to the iPad and Mac app <strong>MixTalk</strong>. For other ML Music Studio apps and the website, see the <a href=\"/policy.html#policy\">site-wide privacy policy</a>."}, "pv_c_h": {"ko": "수집하는 정보", "en": "Information we collect"}, "pv_c_p": {"ko": "<strong>운영자는 MixTalk을 통해 어떤 개인정보도 수집·저장하지 않으며, 운영자의 서버로 보내지도 않습니다.</strong> 회원가입·로그인이 없고, 분석 도구, 광고, 추적 기능이 없습니다.", "en": "<strong>We do not collect or store any personal information through MixTalk, and nothing is sent to our servers.</strong> There is no sign-up or login, and no analytics, ads or tracking."}, "pv_v_h": {"ko": "말소리와 명령", "en": "Voice and commands"}, "pv_v_p": {"ko": "마이크로 받은 말소리는 Apple의 <strong>기기 안 음성 인식</strong>으로 글로 바뀌고, 소리와 글은 기기 밖으로 나가지 않으며 저장하지 않습니다. iPad에서 소리 크기·하울링을 잴 때도 소리는 기기 안에서만 처리됩니다. 음성 인식용 언어 자료가 기기에 없으면 Apple이 처음 한 번 내려받을 수 있습니다.", "en": "Speech from the microphone is turned into text by Apple's <strong>on-device speech recognition</strong>; the audio and text never leave the device and are not stored. When the iPad measures level or feedback, audio is likewise processed only on the device. If the language model for speech recognition is not yet on the device, Apple may download it once."}, "pv_n_h": {"ko": "콘솔 연결", "en": "Console connection"}, "pv_n_p": {"ko": "앱은 같은 네트워크의 믹싱 콘솔하고만 직접 통신합니다(값 읽기·쓰기, 미터). 운영자나 제3자의 서버를 거치지 않습니다.", "en": "The app talks only to the mixing console on your local network (reading and writing values, meters). Nothing goes through our servers or any third party."}, "pv_d_h": {"ko": "기기에 저장되는 것", "en": "What is stored on the device"}, "pv_d_p": {"ko": "최근 연결한 콘솔 주소, 앱 설정, 사용자가 저장한 준비 파일·프리셋. 이 정보는 기기 안에만 있고, 앱을 지우면 함께 지워집니다.", "en": "Recently used console addresses, app settings, and the setup files and presets you save. This stays on the device and is removed when you delete the app."}, "pv_p_h": {"ko": "요청하는 권한", "en": "Permissions"}, "pv_p_p": {"ko": "<strong>로컬 네트워크:</strong> 콘솔을 찾고 연결하기 위해. <strong>마이크·음성 인식:</strong> 말로 명령하고 인식을 점검하기 위해(iPad에서는 소리 크기·하울링 측정에도). 권한을 거부해도 화면 조작과 글 명령은 그대로 쓸 수 있습니다.", "en": "<strong>Local network:</strong> to find and connect to consoles. <strong>Microphone and speech recognition:</strong> for voice commands and checking recognition (on iPad, also for level and feedback measurement). If you decline, touch control and text commands still work."}, "pv_b_h": {"ko": "결제", "en": "Payments"}, "pv_b_p": {"ko": "Pro는 Apple의 인앱결제로 처리됩니다. 카드 등 결제 정보는 Apple이 처리하며 운영자는 받지 않습니다.", "en": "Pro is purchased through Apple's in-app purchase. Payment details are handled by Apple; we never receive them."}, "pv_t_h": {"ko": "제3자 공유", "en": "Sharing with third parties"}, "pv_t_p": {"ko": "운영자가 수집하는 정보가 없으므로 제3자에게 제공하는 정보도 없고, 앱 안에 광고나 제휴 링크가 없습니다.", "en": "Because we collect nothing, we share nothing. There are no ads or affiliate links in the app."}, "pv_k_h": {"ko": "어린이", "en": "Children"}, "pv_k_p": {"ko": "MixTalk은 어린이를 대상으로 하지 않으며, 어린이의 정보를 따로 수집하지 않습니다.", "en": "MixTalk is not directed at children and does not collect children's information."}, "pv_x_h": {"ko": "변경 사항", "en": "Changes"}, "pv_x_p": {"ko": "방침이 바뀌면 이 페이지에 반영하고 위의 최종 수정일을 갱신합니다.", "en": "If this policy changes, we will update this page and the date above."}, "ct_h2": {"ko": "문의", "en": "Contact"}, "ct_p": {"ko": "버그·기능 제안 모두 환영합니다. App Store 결제 환불은 Apple(reportaproblem.apple.com)에 요청하시고, 도움이 필요하면 문의해 주세요. 콘솔 기종·펌웨어 버전과 iPad·Mac 기종을 적어 주시면 빠르게 답합니다.", "en": "Bug reports and feature requests are all welcome. App Store refunds are handled by Apple (reportaproblem.apple.com); contact us if you need help. Please include your console model, firmware version and iPad or Mac model."}, "footer_policy": {"ko": "전체 개인정보처리방침", "en": "Site-wide privacy policy"}};
+  const SUPPORTED_LANGS = ["ko","en"];
+  const LANG_LABELS = {ko:"한국어", en:"English", ja:"日本語", de:"Deutsch", pt:"Português", es:"Español", zh:"简体中文"};
+
+  function applyLang(lang){
+    if (!SUPPORTED_LANGS.includes(lang)) lang = "ko";
+    document.documentElement.lang = (lang === "zh" ? "zh-Hans" : lang);
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      const entry = I18N[el.getAttribute('data-i18n')];
+      if (!entry) return;
+      const val = entry[lang] || entry.ko;
+      if (val == null) return;
+      if (el.hasAttribute('data-i18n-html')) el.innerHTML = val; else el.textContent = val;
+    });
+    document.querySelectorAll('[data-lang-btn]').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-lang-btn') === lang);
+    });
+    const label = document.getElementById('langSwitchLabel');
+    if (label) label.textContent = LANG_LABELS[lang];
+    // 사이트와 같은 열쇠를 쓴다 — 여기서 고른 언어가 홈에서도 이어진다.
+    try { localStorage.setItem('siteLang', lang); } catch(e) {}
+  }
+
+  function detectLang(){
+    try {
+      const saved = localStorage.getItem('siteLang');
+      if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+    } catch(e) {}
+    const nav = ((navigator.language || 'ko') + '').toLowerCase();
+    for (const code of ['ko','ja','en']) {
+      if (nav.indexOf(code) === 0) return code;
+    }
+    return 'ko';
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    const btn = document.getElementById('langSwitchBtn');
+    const menu = document.getElementById('langSwitchMenu');
+    if (btn && menu) {
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        const open = menu.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', function(e){
+        if (!menu.contains(e.target) && e.target !== btn) {
+          menu.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.querySelectorAll('[data-lang-btn]').forEach(function(b){
+        b.addEventListener('click', function(){
+          applyLang(b.getAttribute('data-lang-btn'));
+          menu.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+    applyLang(detectLang());
+  });
+</script>
+</body>
+</html>
