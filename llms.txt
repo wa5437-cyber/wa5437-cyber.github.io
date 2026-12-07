@@ -25,7 +25,7 @@
 - [TempoScope / TempoScope](https://mlmusicstudio.co.kr/en/apps/temposcope/): Detects tempo and key live from the microphone, and tempo, key, and chord progressions from audio files
 
 ## Mac software (sold on software.mlmusicstudio.co.kr)
-- [OneKnob Saturator](https://software.mlmusicstudio.co.kr/oneknob/): A saturation plug-in for Mac. Pick tubes, iron, transistors or tape, then set it with one DRIVE knob. A free version, OKS Free, is on the download page.
+- [OneKnob Saturator](https://software.mlmusicstudio.co.kr/oneknob/): A saturation plug-in for Mac. Pick tubes, iron, transistors or tape, then set it with one DRIVE knob. A free version, OKS Free, is on the download page (https://software.mlmusicstudio.co.kr/download/).
 - [PlugSpot](https://software.mlmusicstudio.co.kr/plugspot/): Type a track and a plug-in, and it lands on that track. A Mac app for Pro Tools, Logic, REAPER, Ableton Live and Studio Pro 8.
 
 ## Free web tools (no install)
