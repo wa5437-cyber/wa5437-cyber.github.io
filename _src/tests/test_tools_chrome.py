@@ -13,6 +13,7 @@ BEFORE = "947d6fe"     # 변환기를 처음 적용하기 직전 커밋(도구 9
 BEFORE_BY_FILE = {n: "3d00f09" for n in ("generator.html", "trainer.html", "rta.html",
                                          "effects-listening.html", "stage-sound-quiz.html")}
 BEFORE_BY_FILE.update({n: "bfa7f35" for n in ("delay-calculator.html", "electrical-calculator.html", "acoustics-calculator.html")})
+BEFORE_BY_FILE["tempo-pitch-calculator.html"] = "40a8a0d"   # 12/08 설명 글 추가
 NAVER_META = '<meta name="naver-site-verification" content="47461b4d6caa40f7468eb8d719005d01d284c880">'
 SCRIPT = re.compile(r"<script\b[^>]*>.*?</script>", re.S)
 BLOCKS = (chrome_tools.HEAD_RE, chrome_tools.TOP_RE, chrome_tools.BOTTOM_RE, chrome_tools.PAIR_RE)
@@ -69,7 +70,7 @@ class ToolsChromeTests(unittest.TestCase):
     def test_scripts_are_byte_identical(self):
         # 순서는 i18n 쌍을 본 스크립트 앞으로 옮기느라 바뀐다. 내용 묶음(다중집합)은 한 글자도 같아야 한다.
         for name in chrome_tools.FILES:
-            before, after = SCRIPT.findall(original(name)), SCRIPT.findall(chrome_tools.HEAD_RE.sub("", disk(name)))   # 표시 블록 안 JSON-LD 는 제외
+            before, after = SCRIPT.findall(chrome_tools.HEAD_RE.sub("", original(name))), SCRIPT.findall(chrome_tools.HEAD_RE.sub("", disk(name)))   # 표시 블록 안 JSON-LD 는 양쪽 다 제외(기준 커밋이 변환 뒤 판일 때)
             self.assertEqual(sorted(after), sorted(before), name)
             if name not in chrome_tools.NO_I18N:                   # 문제풀이는 언어 전환이 없다
                 self.assertIn('<script src="i18n-core.js"></script>', disk(name))
