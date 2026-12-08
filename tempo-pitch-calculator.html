@@ -165,6 +165,11 @@
     display:inline-flex; align-items:center; gap:5px;
   }
   .tool-links a:hover{ color:var(--text-primary); background:rgba(32,36,38,0.06); }
+  .explain{ border-radius:16px; border:1px solid var(--line); background:linear-gradient(180deg, var(--bg-panel), #ffffff); padding:22px 22px 20px; }
+  .explain h2{ font-size:17px; margin:0 0 10px; } .explain h2:not(:first-child){ margin-top:26px; } .explain h3{ font-size:15px; margin:18px 0 6px; }
+  .explain p,.explain ul,.explain ol{ font-size:14.5px; line-height:1.75; color:var(--text-secondary); margin:0 0 12px; } .explain ul,.explain ol{ padding-left:22px; } .explain li{ margin-bottom:5px; }
+  .explain table{ width:100%; border-collapse:collapse; font-size:13.5px; margin-top:4px; } .explain th,.explain td{ text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
+  .explain th{ color:var(--text-tertiary); font-size:12px; } .explain a{ color:var(--teal); font-weight:600; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2274337627237362" crossorigin="anonymous"></script>
 <!-- site-chrome:head -->
@@ -486,6 +491,57 @@
   </div>
 
   <button id="startBtn" class="startbtn" style="display:none;" data-i18n="btn_quiz_start">▸ 계산 문제 시작</button>
+
+  <div class="explain">
+    <h2>이 계산기로 할 수 있는 것</h2>
+    <p>템포와 피치에 관련된 계산 여덟 가지를 한 화면에 모았습니다. 위의 탭(Tap Tempo, BPM &amp; Notes, Speed ↔ Pitch, BPM Key Match, Loop BPM Finder, Bar Duration, Time-Stretch, Sample Rate)을 눌러 바꾸고, 값을 넣으면 결과가 바로 바뀝니다. 맨 위의 <b>계산 문제</b>를 누르면 같은 계산을 10문제 풀어 볼 수 있습니다.</p>
+    <ol>
+      <li>곡의 BPM을 모르면 Tap Tempo에서 박자에 맞춰 버튼을 누릅니다. 최근 8번 누른 간격을 평균 내고, 2초 넘게 쉬면 처음부터 다시 셉니다.</li>
+      <li>BPM을 알면 BPM &amp; Notes에서 음표별 길이(ms)를 보고, 딜레이·LFO·오토메이션 시간을 박자에 맞춥니다.</li>
+      <li>샘플이나 루프를 다룰 때는 Loop BPM Finder·Time-Stretch·Speed ↔ Pitch 탭으로 원래 템포와 바꿀 비율을 구합니다.</li>
+    </ol>
+
+    <h2>탭별 계산 방식</h2>
+    <table>
+      <tr><th>탭</th><th>식</th></tr>
+      <tr><td>Tap Tempo</td><td>BPM = 60,000 ÷ 평균 탭 간격(ms)</td></tr>
+      <tr><td>BPM &amp; Notes</td><td>4분음표 = 60,000 ÷ BPM(ms). 점음표는 ×1.5, 셋잇단은 ×2/3</td></tr>
+      <tr><td>Speed ↔ Pitch</td><td>반음 = 12 × log₂(배속), 센트 = 반음 × 100</td></tr>
+      <tr><td>BPM Key Match</td><td>배속 = 목표 BPM ÷ 원곡 BPM, 키 변화 = 12 × log₂(배속)</td></tr>
+      <tr><td>Loop BPM Finder</td><td>BPM = 60 × (마디 수 × 한 마디 박 수) ÷ 길이(초)</td></tr>
+      <tr><td>Bar Duration</td><td>한 마디 = (60 ÷ BPM) × 한 마디 박 수, 전체 = 한 마디 × 마디 수</td></tr>
+      <tr><td>Time-Stretch</td><td>비율 = 목표 BPM ÷ 원곡 BPM, 피치는 0반음으로 고정</td></tr>
+      <tr><td>Sample Rate</td><td>샘플 수 = 시간(초) × 샘플레이트, 버퍼 지연(ms) = 버퍼 ÷ 샘플레이트 × 1,000</td></tr>
+    </table>
+
+    <h3>Speed ↔ Pitch와 Time-Stretch는 반대 개념입니다</h3>
+    <p>Speed ↔ Pitch는 턴테이블이나 테이프처럼 재생 속도를 바꾸는 경우입니다. 빨라지면 음도 같이 올라갑니다. Time-Stretch는 DAW의 타임 스트레치처럼 피치는 그대로 두고 길이만 바꾸는 경우입니다. 같은 120 → 128 BPM이라도 앞의 방법은 키가 약 1.12반음 올라가고, 뒤의 방법은 키가 그대로입니다.</p>
+
+    <h2>숫자로 따라 해 보기</h2>
+    <ul>
+      <li><strong>120 BPM의 음표 길이.</strong> 4분음표 500 ms, 8분음표 250 ms, 점8분음표 375 ms, 8분 셋잇단 약 166.7 ms, 16분음표 125 ms입니다. 점8분 딜레이를 375 ms로 맞추면 박자와 어긋나지 않습니다.</li>
+      <li><strong>속도 +6%.</strong> 배속 1.06이면 12 × log₂(1.06) ≈ 1.01반음, 약 101센트 올라갑니다. 6%쯤 빠르게 돌리면 거의 반음 하나 높아진다고 기억하면 편합니다.</li>
+      <li><strong>33⅓ RPM 판을 45 RPM으로.</strong> 배속 1.35라서 약 +5.2반음입니다.</li>
+      <li><strong>8초짜리 4마디 루프(4/4).</strong> 16박 ÷ 8초이므로 60 × 16 ÷ 8 = 120 BPM입니다.</li>
+      <li><strong>120 BPM 4/4에서 16마디.</strong> 한 마디 2초, 16마디는 32초입니다.</li>
+      <li><strong>버퍼 128, 48 kHz.</strong> 128 ÷ 48,000 × 1,000 ≈ 2.67 ms이고, 화면의 왕복 값은 그 두 배인 약 5.33 ms입니다.</li>
+    </ul>
+
+    <h2>흔한 실수와 한계</h2>
+    <ul>
+      <li><strong>6/8은 박을 6개로 셉니다.</strong> Loop BPM Finder와 Bar Duration에서 6/8을 고르면 한 마디를 BPM 기준 박 6개로 계산합니다. 6/8 곡의 BPM은 점4분음표(한 마디 2박) 기준으로 적는 경우가 많습니다. 그런 BPM이라면 Bar Duration에는 BPM에 3을 곱해서 넣고, Loop BPM Finder의 결과는 3으로 나누면 점4분음표 기준이 됩니다. 예를 들어 8초짜리 6/8 루프 4마디는 180(8분음표 기준), 점4분음표 기준으로는 60입니다.</li>
+      <li><strong>타임 스트레치는 ±20%를 넘으면 소리가 상할 수 있습니다.</strong> 이 범위를 넘으면 화면에 경고가 뜹니다. 실제 음질은 DAW의 알고리즘에 따라 다릅니다.</li>
+      <li><strong>결과 키는 근사치입니다.</strong> BPM Key Match의 키 변화가 반음으로 딱 떨어지지 않으면 가장 가까운 음 이름과 벗어난 센트로 보여 줍니다.</li>
+      <li><strong>레이턴시는 버퍼만 계산합니다.</strong> 실제 지연에는 A/D·D/A 변환과 드라이버 지연이 더해지므로 화면 값보다 깁니다.</li>
+      <li><strong>탭 템포는 사람 손의 흔들림이 섞입니다.</strong> 8번 이상 고르게 눌러 값이 안정된 뒤에 쓰고, 정확한 값이 필요하면 DAW의 템포 분석이나 Loop BPM Finder로 다시 확인하세요.</li>
+    </ul>
+
+    <h2>자주 묻는 질문</h2>
+    <h3>BPM과 딜레이 시간을 함께 보고 싶어요.</h3>
+    <p>딜레이를 박자에 맞추는 일이 주목적이라면 <a href="delay-calculator.html">딜레이 계산기</a>의 Tempo ↔ Delay도 같은 식을 씁니다. 거리·온도까지 함께 다룰 때는 그쪽이 편합니다.</p>
+    <h3>휴대폰에서도 쓸 수 있나요?</h3>
+    <p>예, 브라우저에서 열면 됩니다. 인터넷 없이 쓰려면 같은 계산이 들어 있는 앱 버전(AudioEngineerToolkit)을 쓰세요.</p>
+  </div>
 
   <div class="tool-links">
     <a href="trainer.html">🎧 Ear Trainer</a>
