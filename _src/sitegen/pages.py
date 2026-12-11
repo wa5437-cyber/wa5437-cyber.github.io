@@ -2,7 +2,7 @@ import json
 import pathlib
 import re
 
-from . import clock, kit, sections, strings
+from . import clock, dawsync, kit, sections, strings
 from .kit import esc, url
 
 SRC = pathlib.Path(__file__).resolve().parents[1]
@@ -720,5 +720,6 @@ def build_all(root):
             if is_store_layout_app(lang, slug):
                 noindex.append(path)
     made += clock.build(root)          # 온라인 타이머·메트로놈 8개 언어 × 2
+    made += dawsync.build(root)        # TempoScope DAW 연결 설명서 8개 언어(앱이 여는 주소)
     prune_stale_app_pages(root, slugs)
     update_sitemap(root, made, slugs, noindex)

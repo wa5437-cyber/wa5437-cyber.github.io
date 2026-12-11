@@ -114,8 +114,8 @@ def header(lang, alts, current=None):
 SOFTWARE_SITE = {"ko": "https://software.mlmusicstudio.co.kr/ko/", "en": "https://software.mlmusicstudio.co.kr/"}
 
 
-def footer(lang):
-    """푸터: 작업 / 스튜디오 / 제품 / 문의 네 묶음."""
+def footer(lang, shop=True):
+    """푸터: 작업 / 스튜디오 / 제품 / 문의 네 묶음. shop=False 면 판매 사이트 링크를 뺀다(앱에서 열리는 쪽, 심사 3.1.1)."""
     c = SITE["contact"]
     k = chrome(lang)
     def links(items):
@@ -124,8 +124,8 @@ def footer(lang):
         ("footer_work", [(url(k, "/work/"), t("nav_work", k), ""), (url(k, "/about/"), t("footer_about", k), "")]),
         ("footer_studio", [(url(k, "/studio/"), t("nav_studio", k), ""), (c["map"], t("footer_map", k), ' rel="noopener"')]),
         ("footer_products", [(url(k, "/apps/"), t("nav_apps", k), ""), (url(k, "/tools/"), t("nav_tools", k), ""),
-                             (url(k, "/plugins/"), t("nav_plugins", k), ""), ("/guides/", t("nav_guides", k), ""),
-                             (SOFTWARE_SITE[k], t("footer_software", k), ' rel="noopener"')]),
+                             (url(k, "/plugins/"), t("nav_plugins", k), ""), ("/guides/", t("nav_guides", k), "")]
+                            + ([(SOFTWARE_SITE[k], t("footer_software", k), ' rel="noopener"')] if shop else [])),
         ("footer_support", [(url(k, "/contact/"), t("footer_contact", k), ""),
                             (c["kakao"], t("chat", k), ' rel="noopener"'),
                             (f'mailto:{c["email"]}', c["email"], ""),
@@ -231,7 +231,7 @@ def lang_hint(lang, alts):
             'try{localStorage.setItem("langHintClosed","1")}catch(e){}};}catch(e){}})();</script>\n')
 
 
-def page(lang, path, title, description, body, alts, extra_head="", noindex=False, ads=False):
+def page(lang, path, title, description, body, alts, extra_head="", noindex=False, ads=False, shop=True):
     if lang not in LANGS:
         raise ValueError(f"unknown language: {lang}")
     alt_tags = "".join(
@@ -257,4 +257,4 @@ def page(lang, path, title, description, body, alts, extra_head="", noindex=Fals
             f'{robots}{ads}{extra_head}\n</head>\n<body>\n'
             f'{lang_hint(lang, alts)}'
             f'<a class="skip" href="#main"{chrome_lang_attr(lang)}>{esc(t("skip", chrome(lang)))}</a>\n'
-            f'{header(lang, alts, path)}\n<main id="main">{body}</main>\n{footer(lang)}\n</body>\n</html>\n')
+            f'{header(lang, alts, path)}\n<main id="main">{body}</main>\n{footer(lang, shop)}\n</body>\n</html>\n')
