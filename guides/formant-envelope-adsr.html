@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="naver-site-verification" content="47461b4d6caa40f7468eb8d719005d01d284c880">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>포먼트와 엔벨로프(ADSR) — 음색을 만드는 공진 대역과 시간 변화 | ML Music Studio</title>
+<meta name="description" content="악기 몸통과 성도가 만드는 포먼트, 피치 시프트와 포먼트의 관계, 엔벨로프 ADSR 네 구간, 컴프레서·게이트가 엔벨로프를 바꾸는 방식과 시험 혼동 포인트를 정리했습니다.">
+<link rel="canonical" href="https://mlmusicstudio.co.kr/guides/formant-envelope-adsr.html">
+<meta name="theme-color" content="#f4f5f3">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ML Music Studio">
+<meta property="og:url" content="https://mlmusicstudio.co.kr/guides/formant-envelope-adsr.html">
+<meta property="og:title" content="포먼트와 엔벨로프(ADSR) — 음색을 만드는 공진 대역과 시간 변화">
+<meta property="og:description" content="포먼트 뜻과 피치 시프트, ADSR 구간별 예시, 컴프레서 어택·릴리스 표.">
+<meta property="og:image" content="https://mlmusicstudio.co.kr/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/guide.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2274337627237362" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "포먼트와 엔벨로프(ADSR) — 음색을 만드는 공진 대역과 시간 변화",
+  "description": "포먼트와 엔벨로프(ADSR)의 정의, 피치 시프트·컴프레서와의 관계, 시험 혼동 포인트.",
+  "inLanguage": "ko",
+  "image": "https://mlmusicstudio.co.kr/og-image.png",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "author": { "@type": "Person", "name": "이효섭", "url": "https://mlmusicstudio.co.kr/about/" },
+  "publisher": { "@type": "Organization", "name": "ML Music Studio", "logo": { "@type": "ImageObject", "url": "https://mlmusicstudio.co.kr/og-image.png" } },
+  "mainEntityOfPage": "https://mlmusicstudio.co.kr/guides/formant-envelope-adsr.html"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header"><div class="wrap bar"><a class="brand" href="/">ML Music Studio</a><nav class="site-nav" aria-label="주 메뉴"><details class="menu"><summary>메뉴</summary><ul class="nav"><li><a href="/work/">작업</a></li><li><a href="/studio/">녹음실</a></li><li><a href="/apps/">앱</a></li><li><a href="/tools/">웹 도구</a></li><li><a href="/plugins/">플러그인</a></li><li><a href="/guides/" aria-current="page">가이드</a></li></ul></details><ul class="nav nav-wide"><li><a href="/work/">작업</a></li><li><a href="/studio/">녹음실</a></li><li><a href="/apps/">앱</a></li><li><a href="/tools/">웹 도구</a></li><li><a href="/plugins/">플러그인</a></li><li><a href="/guides/" aria-current="page">가이드</a></li></ul></nav></div></header>
+
+<main class="wrap" id="main" tabindex="-1">
+<article class="article">
+  <div class="crumb"><a href="/guides/">가이드</a> / 도구 가이드</div>
+  <h1>포먼트와 엔벨로프(ADSR) — 음색의 두 축</h1>
+  <div class="meta">도구 가이드 · 약 5분</div>
+
+  <p class="lede">같은 음높이·같은 크기인데도 악기와 목소리가 저마다 다르게 들리는 데에는 두 가지 축이 있습니다. 주파수 쪽에서는 몸통이 특정 대역을 키워 주는 포먼트(formant), 시간 쪽에서는 소리가 생겨나 사라지기까지의 음량 곡선인 엔벨로프(envelope)입니다.</p>
+
+  <h2>포먼트 — 공진이 만드는 고정된 봉우리</h2>
+  <p>현이 떨리든 성대가 떨리든, 처음 만들어진 진동은 기음과 배음을 고르게 품고 있습니다. 이 진동이 울림통이나 입·목 안의 공간을 지나면서 공간의 크기와 모양에 맞는 대역만 크게 공진하고, 스펙트럼에 봉우리가 생깁니다. 무대예술전문인 표준교재는 이 공진 대역을 포먼트라 하고, 낮은 쪽부터 제1·제2…제N 포먼트로 번호를 붙이며 위로 갈수록 크기가 줄어든다고 설명합니다.</p>
+  <div class="formula">
+    배음 위치 = 기음 × 정수 (연주하는 음을 따라 이동)<br>
+    포먼트 위치 = 공간의 크기·모양이 결정 (음이 바뀌어도 거의 고정)
+  </div>
+  <div class="example">
+    <h3>예시 — 같은 220 Hz로 '아'와 '이'를 낼 때</h3>
+    <p>두 소리의 배음은 220·440·660·880 Hz…로 완전히 같습니다. 달라지는 것은 혀와 입 모양이 바꿔 놓은 포먼트 위치뿐이고, 그 차이만으로 귀는 모음을 구별합니다. 반대로 같은 '아'를 220 Hz와 440 Hz로 부르면 배음 간격은 두 배가 되지만 포먼트 자리는 크게 움직이지 않아 같은 모음으로 들립니다.</p>
+  </div>
+
+  <h2>피치 시프트와 포먼트 보존</h2>
+  <p>녹음을 단순히 재생 속도로 올리거나 일반 피치 시프트를 걸면 스펙트럼 전체가 같은 비율로 늘어나, 포먼트도 함께 위로 밀립니다. 한 옥타브(×2)를 올리면 공명 대역이 모두 두 배 자리로 옮겨 가서 몸통이 작아진 것처럼 들립니다. 포먼트 보존(formant preserve) 기능은 음높이와 공명 봉우리를 따로 다뤄, 음만 옮기고 봉우리는 원래 자리에 남깁니다. 포먼트만 따로 올리거나 내리면 음높이는 그대로 둔 채 목소리 크기감과 성격을 바꾸는 효과로도 쓸 수 있습니다.</p>
+
+  <h2>엔벨로프 — ADSR 네 구간</h2>
+  <p>엔벨로프는 한 음의 레벨을 시간 축 위에 그린 윤곽선입니다. 교재는 네 구간으로 나눕니다.</p>
+  <table class="data">
+<tr><th>구간</th><th>뜻</th><th>짧으면/낮으면</th></tr>
+<tr><td>Attack</td><td>시작부터 최대 레벨까지</td><td>타격감이 또렷함(타악기·피아노)</td></tr>
+<tr><td>Decay</td><td>최대에서 유지 레벨까지 떨어지는 구간</td><td>첫 순간 뒤 빠르게 가라앉음</td></tr>
+<tr><td>Sustain</td><td>연주가 이어지는 동안 유지되는 레벨</td><td>낮으면 지속음이 약함(뜯는 현·타악기)</td></tr>
+<tr><td>Release</td><td>연주를 멈춘 뒤 사라지는 구간</td><td>뚝 끊기는 소리</td></tr>
+  </table>
+  <p>찰현악기나 관악기처럼 연주자가 계속 에너지를 넣는 악기는 서스테인이 길고, 타악기·발현악기는 서스테인이 거의 없이 감쇠만 이어집니다. 앞부분 수십 밀리초의 어택은 악기 구분에 특히 중요해서, 어택을 잘라 낸 녹음은 다른 악기처럼 들리기도 합니다. 신시사이저의 ADSR 노브는 이 네 값을 직접 정하는 장치입니다.</p>
+
+  <h2>엔벨로프를 바꾸는 장비</h2>
+  <p>레벨을 시간에 따라 바꾸는 다이내믹 프로세서가 엔벨로프를 직접 다룹니다.</p>
+  <table class="data">
+<tr><th>장비·설정</th><th>엔벨로프에 생기는 변화</th></tr>
+<tr><td>컴프레서, 어택 길게</td><td>트랜지언트가 압축 전에 지나가 앞부분이 상대적으로 강조됨</td></tr>
+<tr><td>컴프레서, 어택 짧게</td><td>트랜지언트까지 눌려 앞부분이 둥글어짐</td></tr>
+<tr><td>컴프레서, 릴리스 길게/짧게</td><td>압축이 풀리는 속도가 바뀌어 꼬리 길이와 펌핑감이 달라짐</td></tr>
+<tr><td>노이즈 게이트·익스팬더</td><td>문턱 아래 레벨을 줄여 꼬리를 짧게 자름</td></tr>
+  </table>
+  <p>코러스·리버브·딜레이는 지연된 복사본을 더하는 시간 기반 효과로, 원음의 음량 곡선 자체를 조정하는 장비로 분류하지 않습니다. 컴프레서 각 파라미터는 <a class="inline" href="/guides/compressor-parameters-explained.html">컴프레서 파라미터 가이드</a>에서 자세히 볼 수 있습니다.</p>
+
+  <h2>시험에서 자주 헷갈리는 점</h2>
+  <ul>
+    <li><strong>포먼트와 배음을 같은 것으로 본다.</strong> 배음은 음을 따라 움직이는 정수배 성분이고, 포먼트는 음과 무관하게 공진이 정하는 대역입니다. "피치가 바뀌어도 변하지 않는 공진 주파수"를 물으면 포먼트입니다.</li>
+    <li><strong>엔벨로프를 주파수 개념으로 착각한다.</strong> 엔벨로프는 시간에 따른 음량 변화입니다. 불규칙한 고음 성분(오버톤)을 묻는 문제에서 포먼트·엔벨로프는 함정 보기로 등장합니다.</li>
+    <li><strong>엔벨로프를 바꾸는 기기로 리버브·코러스를 고른다.</strong> 직접 바꾸는 것은 컴프레서·게이트·익스팬더 같은 다이내믹 계열입니다.</li>
+  </ul>
+
+  <div class="callout">
+    <div class="ico">🎛️</div>
+    <div class="body">
+      <b>이펙트 듣기</b>
+      <p>컴프레서의 어택과 릴리스를 바꿔 가며 같은 소스를 비교해 보세요. 엔벨로프의 앞부분과 꼬리가 어떻게 달라지는지 귀로 확인할 수 있습니다.</p>
+      <a href="/effects-listening.html">▸ 이펙트 듣기 열기</a>
+    </div>
+  </div>
+
+  <div class="related">
+    <h2>이어서 읽기</h2>
+    <a href="/guides/sound-three-elements-pitch-loudness-timbre.html">소리의 3요소 — 높이·크기·음색과 배음 구조 <span>· 도구 가이드</span></a>
+    <a href="/guides/compressor-parameters-explained.html">컴프레서 파라미터 제대로 이해하기 — Threshold·Ratio·Attack·Release <span>· 도구 가이드</span></a>
+    <a href="/guides/eq-types-and-q.html">EQ 종류와 Q값 — 그래픽·파라메트릭·셸빙, 대역폭 계산 <span>· 도구 가이드</span></a>
+    <a href="/guides/">가이드 전체 보기 <span>· ML Music Studio</span></a>
+  </div>
+
+  <!-- author-box -->
+  <aside class="author-box" aria-label="글쓴이">
+    <div class="who"><strong>이효섭</strong> · 사운드 엔지니어</div>
+    <p>ML Music Studio를 운영하며, 현장에서 쓰는 앱과 웹 도구를 만듭니다.</p>
+    <p class="meta"><a href="/about/">글쓴이 소개</a> · 게시 2026-12-11</p>
+  </aside>
+  <!-- /author-box -->
+</article>
+</main>
+
+<footer class="site-footer"><div class="wrap foot-grid"><div class="foot-brand"><a class="brand" href="/">ML Music Studio</a><p class="foot-tag">서울 용산의 녹음·믹싱·마스터링 스튜디오입니다. 현장에서 쓰는 앱과 웹 도구도 만듭니다.</p></div><div class="foot-col"><p class="foot-h">작업</p><ul class="foot-links"><li><a href="/work/">작업</a></li><li><a href="/about/">소개</a></li></ul></div><div class="foot-col"><p class="foot-h">스튜디오</p><ul class="foot-links"><li><a href="/studio/">녹음실</a></li><li><a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9B%90%ED%9A%A8%EB%A1%9C4%EA%B0%80%20120-3" rel="noopener">오시는 길</a></li></ul></div><div class="foot-col"><p class="foot-h">제품</p><ul class="foot-links"><li><a href="/apps/">앱</a></li><li><a href="/tools/">웹 도구</a></li><li><a href="/plugins/">플러그인</a></li><li><a href="/guides/">가이드</a></li><li><a href="https://software.mlmusicstudio.co.kr/ko/" rel="noopener">제품 사이트(플러그인·구매)</a></li></ul></div><div class="foot-col"><p class="foot-h">문의</p><ul class="foot-links"><li><a href="/contact/">문의 안내</a></li><li><a href="https://open.kakao.com/o/sQhjCeZb" rel="noopener">카카오톡으로 문의</a></li><li><a href="mailto:wa547@hanmail.net">wa547@hanmail.net</a></li><li><a href="https://www.instagram.com/mlmusic_studio/" rel="noopener">Instagram</a></li><li><a href="/privacy/">개인정보처리방침</a></li></ul></div></div><div class="wrap"><p class="copy">© 2026 ML Music Studio</p><p class="biz">상호 엠엘뮤직스튜디오(ML Music Studio) · 대표 이효섭 · 사업자등록번호 163-05-01983 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=1630501983" rel="noopener">[사업자정보 확인]</a> · 통신판매업 신고 제2026-안양동안-1060호 · 주소 경기도 안양시 동안구 · 이메일 wa547@hanmail.net, wa5437@gmail.com</p></div></footer>
+
+</body>
+</html>
