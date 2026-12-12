@@ -1,18 +1,18 @@
 # TempoScope — Conectar con tu DAW
 
 ## Elige primero — qué usar con tu DAW
-| DAW | Ableton Link | Reloj MIDI (app → DAW) | MTC (app → DAW) | Estado |
-|---|---|---|---|---|
-| Ableton Live | ○ | ○ | — | Confirmado |
-| Logic Pro | ○ (desde 10.7.5) · [según fuentes públicas](https://support.apple.com/en-us/106014) | ✕ no lo recibe | ○ | Confirmado (MTC) |
-| Pro Tools | ○ (desde 2020.9) · [según fuentes públicas](https://www.production-expert.com/home-page/2020/9/14/avid-pro-tools-first-20209-released-with-macos-catalina-and-ableton-link-support) | ✕ no lo recibe | ○ | Aún sin confirmar |
-| Studio One / Studio Pro | — | ✕ no lo recibe · [según fuentes públicas](https://support.presonus.com/hc/en-us/articles/360045188372-Studio-One-6-MIDI-FAQ) | ○ | Aún sin confirmar |
-| Cubase | — | ✕ no lo recibe · [según fuentes públicas](https://www.soundonsound.com/techniques/cubase-synchronisation-options) | ○ | Aún sin confirmar |
-| Bitwig Studio | ○ | ○ | — | Aún sin confirmar |
+| DAW | Ableton Link | Reloj MIDI (app → DAW) | MTC (app → DAW) | Seguir el reloj del DAW (DAW → app) | Estado |
+|---|---|---|---|---|---|
+| Ableton Live | ○ | ○ | — | ○ | Confirmado |
+| Logic Pro | ○ (desde 10.7.5) · [según fuentes públicas](https://support.apple.com/en-us/106014) | ✕ no lo recibe | ○ | ○ | Confirmado (MTC · seguir) |
+| Pro Tools | ○ (desde 2020.9) · [según fuentes públicas](https://www.production-expert.com/home-page/2020/9/14/avid-pro-tools-first-20209-released-with-macos-catalina-and-ableton-link-support) | ✕ no lo recibe | ○ | ○ | Confirmado (seguir) |
+| Studio One / Studio Pro | — | ✕ no lo recibe · [según fuentes públicas](https://support.presonus.com/hc/en-us/articles/360045188372-Studio-One-6-MIDI-FAQ) | ○ | ○ | Confirmado (seguir) |
+| Cubase | — | ✕ no lo recibe · [según fuentes públicas](https://www.soundonsound.com/techniques/cubase-synchronisation-options) | ○ | Aún sin confirmar | Aún sin confirmar |
+| Bitwig Studio | ○ | ○ | — | ○ | Confirmado (seguir) |
 
 ## Paso común — conectar el iPhone al Mac (reloj MIDI, MTC)
 1. Conecta el iPhone al Mac por USB.
-2. En el Mac, abre «Configuración de Audio MIDI» → Window → Show MIDI Studio → haz clic en el icono del iPhone y elige «Enable». 〔12/13 아이폰 실기에서 단계 확인〕
+2. En el Mac, abre «Configuración de Audio MIDI» → Ventana → Mostrar explorador de dispositivos iOS → haz clic en «Activar» junto a tu iPhone. (Los nombres de menú pueden variar según la versión de macOS.)
 3. TempoScope para Mac no necesita este paso. «TempoScope Clock» aparece directamente en tu DAW.
 
 ## Ableton Live ✅
@@ -35,17 +35,23 @@
 - No recibe reloj MIDI. Usa **Ableton Link** o **MTC**.
 - MTC: en File > Project Settings > Synchronization > General, pon «Sync Mode» en MTC y activa «Auto enable external sync and Tap Tempo». No hace falta elegir un puerto de entrada. En TempoScope, activa «Enviar reloj MIDI», «Enviar también MTC (código de tiempo)» y «Primer pulso en 01:00:00:00» (el compás 1 de Logic es 01:00:00:00). (Los nombres de menú son los de Logic en inglés.)
 - Ajusta el tempo y la velocidad de fotogramas de Logic igual que en TempoScope (el MTC solo envía la posición).
+- Seguir el reloj del DAW (Pro, la app sigue a Logic): en File > Project Settings > Synchronization > MIDI, destination “TempoScope Clock In”, check “Clock”. En TempoScope, activa «Seguir el reloj del DAW» y reproduce en Logic. (Los nombres de menú son los de Logic en inglés.)
 
 ## Pro Tools
 - No recibe reloj MIDI. Usa **Ableton Link** o **MTC**.
 - MTC: en los ajustes de Session/Synchronization, elige «TempoScope Clock» como entrada MTC y activa Online. (Los nombres de menú pueden variar según la versión.)
+- Seguir el reloj del DAW (Pro, la app sigue a Pro Tools): en Setup > MIDI > MIDI Beat Clock…, check “TempoScope Clock In”. En TempoScope, activa «Seguir el reloj del DAW» y reproduce. Para cambiar el tempo, desactiva la pista Conductor y usa tempo manual.
 
 ## Studio One / Studio Pro
 - No recibe reloj MIDI. Usa **MTC**.
 - MTC: en Settings, añade «TempoScope Clock» en External Devices y configúralo para recibir MTC; después activa la sincronización externa en los ajustes de sincronización del tema (Song). (Los nombres de menú pueden variar según la versión.)
+- Seguir el reloj del DAW (Pro, la app sigue a Studio Pro): en Settings > External Devices > Add > New Instrument, Send To “TempoScope Clock In”, “Send MIDI Clock” and “Use MIDI Clock Start” activados. En TempoScope, activa «Seguir el reloj del DAW» y reproduce. Studio Pro no envía la posición: reproduce desde el compás 1. (Nombres de menú de Studio Pro 8 en inglés; pueden variar.)
+
+## Bitwig Studio
+- Seguir el reloj del DAW (Pro, la app sigue a Bitwig): en Settings > Synchronization > MIDI Sync (OUT), clock button of “TempoScope Clock In”, actívalo. En TempoScope, activa «Seguir el reloj del DAW» y reproduce. (Los nombres de menú pueden variar según la versión.)
 
 ## Conviene saber
-- Cambiar el tempo durante la reproducción puede desplazar la posición del compás en el receptor. Si pasa, detén y vuelve a reproducir.
+- Cambiar el tempo durante la reproducción puede desplazar la posición del compás en el receptor. Si pasa, detén y vuelve a reproducir. Cuando la app sigue a tu DAW («Seguir el reloj del DAW»), sigue los cambios de tempo al instante.
 - El compás no va en el reloj MIDI. Si tu mapa de tempo mezcla 3/4 y 6/8, pon los mismos compases en tu DAW.
 - El reloj MIDI se desactiva mientras Ableton Link está activado.
 - Si cambias los ajustes de MTC durante la reproducción, se reinicia desde el principio.
