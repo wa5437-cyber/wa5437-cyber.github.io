@@ -47,12 +47,29 @@ BACK = {
 }
 
 
-def _inline(text):
-    """**굵게** 만 HTML 로 바꾼다. 나머지는 모두 이스케이프."""
+LINK_RE = re.compile(r"\[([^\]\n]+)\]\((https://[^)\s]+)\)")
+
+
+def _bold(text):
     parts = text.split("**")
     if len(parts) % 2 == 0:
         raise ValueError(f"unbalanced ** in: {text}")
     return "".join(f"<strong>{esc(p)}</strong>" if i % 2 else esc(p) for i, p in enumerate(parts))
+
+
+def _inline(text):
+    """**굵게** 와 [글](https://…) 링크만 HTML 로 바꾼다. 나머지는 모두 이스케이프.
+    https 가 아닌 링크 모양([글](…))이 남으면 원고 실수로 보고 멈춘다(마크다운이 글자로 새지 않게)."""
+    out, pos = [], 0
+    for m in LINK_RE.finditer(text):
+        out.append(_bold(text[pos:m.start()]))
+        out.append(f'<a href="{esc(m.group(2))}" rel="noopener">{esc(m.group(1))}</a>')
+        pos = m.end()
+    rest = text[pos:]
+    if re.search(r"\]\(", rest):
+        raise ValueError(f"link must be [text](https://...) in: {text}")
+    out.append(_bold(rest))
+    return "".join(out)
 
 
 def _cell(text, lang):

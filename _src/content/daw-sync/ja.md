@@ -4,10 +4,10 @@
 | DAW | Ableton Link | MIDI クロック(アプリ → DAW) | MTC(アプリ → DAW) | 確認 |
 |---|---|---|---|---|
 | Ableton Live | ○ | ○ | — | 確認済み |
-| Logic Pro | ○(10.7.5 以降) | ✕ 受信しません | ○ | 〔12/10〕 |
-| Pro Tools | ○(2020.9 以降) | ✕ 受信しません | ○ | 〔12/10〕 |
-| Studio One / Studio Pro | — | ✕ 受信しません | ○ | 〔12/10〕 |
-| Cubase | — | ✕ 受信しません | ○ | 未確認 |
+| Logic Pro | ○(10.7.5 以降) · [公開資料による](https://support.apple.com/en-us/106014) | ✕ 受信しません | ○ | 確認済み (MTC) |
+| Pro Tools | ○(2020.9 以降) · [公開資料による](https://www.production-expert.com/home-page/2020/9/14/avid-pro-tools-first-20209-released-with-macos-catalina-and-ableton-link-support) | ✕ 受信しません | ○ | 未確認 |
+| Studio One / Studio Pro | — | ✕ 受信しません · [公開資料による](https://support.presonus.com/hc/en-us/articles/360045188372-Studio-One-6-MIDI-FAQ) | ○ | 未確認 |
+| Cubase | — | ✕ 受信しません · [公開資料による](https://www.soundonsound.com/techniques/cubase-synchronisation-options) | ○ | 未確認 |
 | Bitwig Studio | ○ | ○ | — | 未確認 |
 
 ## 共通 — iPhone を Mac につなぐ(MIDI クロック・MTC)
@@ -31,21 +31,21 @@
 1. Live:MIDI ポートの出力「TempoScope Clock In」の行で **Sync** をオン。
 2. TempoScope:「DAW のクロックに追従」をオン →「クロック待機中」と表示されたら Live で再生。
 
-## Logic Pro 〔12/10〕
+## Logic Pro
 - MIDI クロックは受信しません。**Ableton Link** か **MTC** を使ってください。
-- MTC:Logic の同期設定で MTC を受信するように設定し、入力を「TempoScope Clock」にします。〔메뉴 이름 12/10 화면 확인〕
+- MTC:File > Project Settings > Synchronization > General で「Sync Mode」を MTC にし、「Auto enable external sync and Tap Tempo」をオンにします。入力ポートを選ぶ必要はありません。TempoScope では「MIDIクロックを送信」「MTC(タイムコード)も送信」「最初の拍を 01:00:00:00 に」をオンにします(Logic の 1 小節目 = 01:00:00:00)。(メニュー名は英語版 Logic のものです)
 - Logic のテンポとフレームレートを TempoScope と同じにします(MTC が送るのは位置だけです)。
 
-## Pro Tools 〔12/10〕
+## Pro Tools
 - MIDI クロックは受信しません。**Ableton Link** か **MTC** を使ってください。
-- MTC:Session/Synchronization の設定で MTC の入力を「TempoScope Clock」にし、Online をオンにします。〔12/10 화면 확인〕
+- MTC:Session/Synchronization の設定で MTC の入力を「TempoScope Clock」にし、Online をオンにします。(メニュー名はバージョンによって異なる場合があります)
 
-## Studio One / Studio Pro 〔12/10〕
+## Studio One / Studio Pro
 - MIDI クロックは受信しません。**MTC** を使ってください。
-- MTC:Settings の External Devices に「TempoScope Clock」を追加して MTC を受信するように設定し、ソング設定の同期で外部同期をオンにします。〔12/10 화면 확인〕
+- MTC:Settings の External Devices に「TempoScope Clock」を追加して MTC を受信するように設定し、ソング設定の同期で外部同期をオンにします。(メニュー名はバージョンによって異なる場合があります)
 
 ## 知っておきたいこと
-- 再生中にテンポを変えると、受信側の小節位置がずれることがあります。テンポを変えるときは停止 → 再生をおすすめします。
+- 再生中にテンポを変えると、受信側の小節位置がずれることがあります。ずれたら停止 → 再生してください。
 - 拍子は MIDI クロックに含まれません。3/4 と 6/8 が混在するテンポマップの場合は、DAW にも同じ拍子を設定してください。
 - Ableton Link がオンの間、MIDI クロックはオフになります。
 - 再生中に MTC の設定を変えると最初からやり直します。

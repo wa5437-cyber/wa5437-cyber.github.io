@@ -4,10 +4,10 @@
 | DAW | Ableton Link | Horloge MIDI (app → DAW) | MTC (app → DAW) | Statut |
 |---|---|---|---|---|
 | Ableton Live | ○ | ○ | — | Confirmé |
-| Logic Pro | ○ (à partir de 10.7.5) | ✕ non reçue | ○ | 〔12/10〕 |
-| Pro Tools | ○ (à partir de 2020.9) | ✕ non reçue | ○ | 〔12/10〕 |
-| Studio One / Studio Pro | — | ✕ non reçue | ○ | 〔12/10〕 |
-| Cubase | — | ✕ non reçue | ○ | Pas encore confirmé |
+| Logic Pro | ○ (à partir de 10.7.5) · [selon des sources publiques](https://support.apple.com/en-us/106014) | ✕ non reçue | ○ | Confirmé (MTC) |
+| Pro Tools | ○ (à partir de 2020.9) · [selon des sources publiques](https://www.production-expert.com/home-page/2020/9/14/avid-pro-tools-first-20209-released-with-macos-catalina-and-ableton-link-support) | ✕ non reçue | ○ | Pas encore confirmé |
+| Studio One / Studio Pro | — | ✕ non reçue · [selon des sources publiques](https://support.presonus.com/hc/en-us/articles/360045188372-Studio-One-6-MIDI-FAQ) | ○ | Pas encore confirmé |
+| Cubase | — | ✕ non reçue · [selon des sources publiques](https://www.soundonsound.com/techniques/cubase-synchronisation-options) | ○ | Pas encore confirmé |
 | Bitwig Studio | ○ | ○ | — | Pas encore confirmé |
 
 ## Étape commune — relier l’iPhone au Mac (horloge MIDI, MTC)
@@ -31,21 +31,21 @@
 1. Live : sur la ligne de la sortie de port MIDI « TempoScope Clock In », activez **Sync**.
 2. TempoScope : activez « Suivre l’horloge du DAW » → quand « En attente de l’horloge » s’affiche, lancez la lecture dans Live.
 
-## Logic Pro 〔12/10〕
+## Logic Pro
 - Il ne reçoit pas l’horloge MIDI. Utilisez **Ableton Link** ou **MTC**.
-- MTC : dans les réglages de synchronisation de Logic, réglez-le pour recevoir le MTC et choisissez « TempoScope Clock » comme entrée. 〔메뉴 이름 12/10 화면 확인〕
+- MTC : dans File > Project Settings > Synchronization > General, réglez « Sync Mode » sur MTC et activez « Auto enable external sync and Tap Tempo ». Inutile de choisir un port d’entrée. Dans TempoScope, activez « Envoyer l’horloge MIDI », « Envoyer aussi le MTC (timecode) » et « Premier temps à 01:00:00:00 » (la mesure 1 de Logic correspond à 01:00:00:00). (Noms de menu de la version anglaise de Logic.)
 - Réglez le tempo et la fréquence d’images de Logic comme dans TempoScope (le MTC n’envoie que la position).
 
-## Pro Tools 〔12/10〕
+## Pro Tools
 - Il ne reçoit pas l’horloge MIDI. Utilisez **Ableton Link** ou **MTC**.
-- MTC : dans les réglages Session/Synchronization, choisissez « TempoScope Clock » comme entrée MTC et activez Online. 〔12/10 화면 확인〕
+- MTC : dans les réglages Session/Synchronization, choisissez « TempoScope Clock » comme entrée MTC et activez Online. (Les noms de menu peuvent varier selon la version.)
 
-## Studio One / Studio Pro 〔12/10〕
+## Studio One / Studio Pro
 - Il ne reçoit pas l’horloge MIDI. Utilisez le **MTC**.
-- MTC : dans Settings, ajoutez « TempoScope Clock » dans External Devices et réglez-le pour recevoir le MTC ; puis activez la synchronisation externe dans les réglages de synchronisation du morceau (Song). 〔12/10 화면 확인〕
+- MTC : dans Settings, ajoutez « TempoScope Clock » dans External Devices et réglez-le pour recevoir le MTC ; puis activez la synchronisation externe dans les réglages de synchronisation du morceau (Song). (Les noms de menu peuvent varier selon la version.)
 
 ## Bon à savoir
-- Changer le tempo pendant la lecture peut décaler la position de mesure côté récepteur. Pour le changer, arrêtez puis relancez.
+- Changer le tempo pendant la lecture peut décaler la position de mesure côté récepteur. Si c’est le cas, arrêtez puis relancez.
 - La signature rythmique ne passe pas par l’horloge MIDI. Si votre carte de tempo mélange 3/4 et 6/8, saisissez les mêmes signatures dans votre DAW.
 - L’horloge MIDI est désactivée tant qu’Ableton Link est activé.
 - Modifier les réglages MTC pendant la lecture la relance depuis le début.

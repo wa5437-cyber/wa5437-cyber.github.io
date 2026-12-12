@@ -31,6 +31,16 @@ class RenderTests(unittest.TestCase):
         _, blocks = dawsync.render(self.MD, "en")
         self.assertIn("One &lt;b&gt;", blocks[2])
 
+    def test_https_link_becomes_anchor(self):
+        out = dawsync._inline("○ · [공개 자료 기준](https://support.apple.com/en-us/106014) **굵게**")
+        self.assertIn('<a href="https://support.apple.com/en-us/106014" rel="noopener">공개 자료 기준</a>', out)
+        self.assertIn("<strong>굵게</strong>", out)
+        self.assertNotIn("](", out)
+
+    def test_non_https_link_fails(self):
+        with self.assertRaises(ValueError):
+            dawsync._inline("[x](http://example.com)")
+
     def test_unbalanced_bold_fails(self):
         with self.assertRaises(ValueError):
             dawsync.render("# T\n\nA **b\n", "en")
