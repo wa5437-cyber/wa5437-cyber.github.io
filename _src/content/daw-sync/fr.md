@@ -51,7 +51,7 @@
 - Suivre l’horloge du DAW (Pro, l’app suit Bitwig) : dans Settings > Synchronization > MIDI Sync (OUT), clock button of “TempoScope Clock In”, activez-le. Dans TempoScope, activez « Suivre l’horloge du DAW » et lancez la lecture. (Les noms de menu peuvent varier selon la version.)
 
 ## Bon à savoir
-- Changer le tempo pendant la lecture peut décaler la position de mesure côté récepteur. Si c’est le cas, arrêtez puis relancez. Quand l’app suit votre DAW (« Suivre l’horloge du DAW »), elle suit aussitôt les changements de tempo.
+- Changer le tempo pendant la lecture peut décaler la position de mesure côté récepteur. Si c’est le cas, arrêtez puis relancez. Quand l’app suit votre DAW (« Suivre l’horloge du DAW »), inutile d’arrêter : le tempo reçu s’affiche aussitôt et le clic se recale à la mesure suivante une fois le tempo stabilisé.
 - La signature rythmique ne passe pas par l’horloge MIDI. Si votre carte de tempo mélange 3/4 et 6/8, saisissez les mêmes signatures dans votre DAW.
 - L’horloge MIDI est désactivée tant qu’Ableton Link est activé.
 - Modifier les réglages MTC pendant la lecture la relance depuis le début.

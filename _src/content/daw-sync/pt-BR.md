@@ -51,7 +51,7 @@
 - Seguir o clock da DAW (Pro, o app acompanha o Bitwig): em Settings > Synchronization > MIDI Sync (OUT), clock button of “TempoScope Clock In”, ative. No TempoScope, ative «Seguir o clock da DAW» e toque. (Os nomes de menu podem variar conforme a versão.)
 
 ## Bom saber
-- Mudar o andamento durante a reprodução pode deslocar a posição do compasso no receptor. Se isso acontecer, pare e toque de novo. Quando o app acompanha a sua DAW («Seguir o clock da DAW»), ele segue as mudanças de andamento na hora.
+- Mudar o andamento durante a reprodução pode deslocar a posição do compasso no receptor. Se isso acontecer, pare e toque de novo. Quando o app acompanha a sua DAW («Seguir o clock da DAW»), não é preciso parar: o andamento recebido atualiza na hora e o clique se alinha a partir do compasso seguinte quando o andamento se estabiliza.
 - A fórmula de compasso não vai no MIDI Clock. Se o seu mapa de tempo mistura 3/4 e 6/8, coloque as mesmas fórmulas de compasso na sua DAW.
 - O MIDI Clock fica desligado enquanto o Ableton Link está ativado.
 - Alterar os ajustes de MTC durante a reprodução reinicia do começo.

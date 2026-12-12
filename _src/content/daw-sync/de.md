@@ -51,7 +51,7 @@
 - DAW-Clock folgen (Pro, die App folgt Bitwig): Settings > Synchronization > MIDI Sync (OUT), clock button of “TempoScope Clock In” einschalten. In TempoScope „DAW-Clock folgen“ einschalten und abspielen. (Menünamen können je nach Version abweichen.)
 
 ## Gut zu wissen
-- Wird das Tempo während der Wiedergabe geändert, kann sich die Taktposition beim Empfänger verschieben. Dann einfach stoppen und neu starten. Folgt die App deiner DAW („DAW-Clock folgen“), übernimmt sie Tempowechsel sofort.
+- Wird das Tempo während der Wiedergabe geändert, kann sich die Taktposition beim Empfänger verschieben. Dann einfach stoppen und neu starten. Folgt die App deiner DAW („DAW-Clock folgen“), musst du nicht stoppen: Das empfangene Tempo wird sofort angezeigt, der Klick richtet sich ab dem nächsten Takt aus, sobald das Tempo stabil ist.
 - Die Taktart steckt nicht in der MIDI-Clock. Mischt deine Tempospur 3/4 und 6/8, trage dieselben Taktarten auch in deiner DAW ein.
 - MIDI-Clock ist aus, solange Ableton Link an ist.
 - Wenn du die MTC-Einstellungen während der Wiedergabe änderst, beginnt sie von vorn.

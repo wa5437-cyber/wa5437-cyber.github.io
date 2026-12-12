@@ -51,7 +51,7 @@
 - 跟随 DAW 时钟（Pro，App 跟随 Bitwig）：Settings > Synchronization > MIDI Sync (OUT), clock button of “TempoScope Clock In” 打开。在 TempoScope 中打开「跟随 DAW 时钟」后播放。（菜单名称可能因版本而异）
 
 ## 须知
-- 播放中更改速度可能导致接收端的小节位置错开。错开时请停止后再播放。App 跟随 DAW（跟随 DAW 时钟）时，更改速度也会立即跟上。
+- 播放中更改速度可能导致接收端的小节位置错开。错开时请停止后再播放。App 跟随 DAW（跟随 DAW 时钟）时无需停止：接收速度的显示会立即更新，声音会在速度稳定后从下一小节对齐。
 - 拍号不包含在 MIDI 时钟中。如果速度映射里混有 3/4 和 6/8，请在 DAW 中也设置相同的拍号。
 - 开启 Ableton Link 时，MIDI 时钟会关闭。
 - 播放中更改 MTC 设置会从头重新开始。

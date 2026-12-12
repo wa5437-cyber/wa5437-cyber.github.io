@@ -51,7 +51,7 @@
 - Follow DAW clock (Pro, the app follows Bitwig): in Settings > Synchronization > MIDI Sync (OUT), clock button of “TempoScope Clock In”, turn it on. In TempoScope, turn on “Follow DAW clock” and play. (Menu names may differ by version.)
 
 ## Good to know
-- Changing the tempo during playback can shift the bar position on the receiving side. If it does, stop and play again. When the app follows your DAW (Follow DAW clock), it follows tempo changes right away.
+- Changing the tempo during playback can shift the bar position on the receiving side. If it does, stop and play again. When the app follows your DAW (Follow DAW clock), you don’t need to stop: the received tempo updates right away, and the click lines up from the next bar once the tempo settles.
 - MIDI clock doesn’t carry the time signature. If your tempo map mixes 3/4 and 6/8, enter the same time signatures in your DAW.
 - MIDI Clock is off while Ableton Link is on.
 - Changing MTC settings during playback restarts from the beginning.
