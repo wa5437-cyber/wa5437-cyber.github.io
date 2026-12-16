@@ -60,3 +60,12 @@ body :where(a,button,input,select,textarea,summary):focus-visible{outline:3px so
   .chapter-card{min-width:0;padding:14px 12px;min-height:96px}
   .disclaimer{font-size:14px}
 }
+
+/* 폰에서 3칸 설명 표가 화면 밖으로 넘치지 않게 줄마다 쌓는다(전기 계산기). */
+@media(max-width:640px){
+  .explain table:has(th:nth-child(3)) tr:first-child{display:none}
+  .explain table:has(th:nth-child(3)) :is(tr,td){display:block}
+  .explain table:has(th:nth-child(3)) tr{padding:9px 0;border-bottom:1px solid var(--line)}
+  .explain table:has(th:nth-child(3)) td{padding:2px 0;border:0}
+  .explain table:has(th:nth-child(3)) td:first-child{font-weight:700}
+}
