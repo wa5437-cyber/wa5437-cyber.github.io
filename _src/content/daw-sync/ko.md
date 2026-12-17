@@ -7,7 +7,7 @@
 | Logic Pro | ○(10.7.5 부터) · [공개 자료 기준](https://support.apple.com/en-us/106014) | ✕ 받지 않음 | ○ | ○ | 확인됨 (MTC · 따라가기) |
 | Pro Tools | ○(2020.9 부터) · [공개 자료 기준](https://www.production-expert.com/home-page/2020/9/14/avid-pro-tools-first-20209-released-with-macos-catalina-and-ableton-link-support) | ✕ 받지 않음 | ○ | ○ | 확인됨 (따라가기) |
 | Studio One / Studio Pro | — | ✕ 받지 않음 · [공개 자료 기준](https://support.presonus.com/hc/en-us/articles/360045188372-Studio-One-6-MIDI-FAQ) | ○ | ○ | 확인됨 (따라가기) |
-| Cubase | — | ✕ 받지 않음 · [공개 자료 기준](https://www.soundonsound.com/techniques/cubase-synchronisation-options) | ○ | 확인 안 됨 | 확인 안 됨 |
+| Cubase | ○(Cubase Pro 16) · [공개 자료 기준](https://www.steinberg.help/r/cubase-pro/16.0/en/cubase_nuendo/topics/synchronization/synchronization_ableton_link_c.html) | ✕ 받지 않음 · [공개 자료 기준](https://www.steinberg.help/r/cubase-pro/16.0/en/cubase_nuendo/topics/settings_dialog/settings_dialog_transport_external_sync_sources_tab_r.html) | ○ | 확인 안 됨 | 확인 안 됨 |
 | Bitwig Studio | ○ | ○ | — | ○ | 확인됨 (따라가기) |
 
 ## 공통 — 아이폰을 맥에 잇기 (MIDI 클럭·MTC)

@@ -7,7 +7,7 @@
 | Logic Pro | ○（10.7.5 起） · [依据公开资料](https://support.apple.com/en-us/106014) | ✕ 不接收 | ○ | ○ | 已确认 (MTC · 跟随) |
 | Pro Tools | ○（2020.9 起） · [依据公开资料](https://www.production-expert.com/home-page/2020/9/14/avid-pro-tools-first-20209-released-with-macos-catalina-and-ableton-link-support) | ✕ 不接收 | ○ | ○ | 已确认 (跟随) |
 | Studio One / Studio Pro | — | ✕ 不接收 · [依据公开资料](https://support.presonus.com/hc/en-us/articles/360045188372-Studio-One-6-MIDI-FAQ) | ○ | ○ | 已确认 (跟随) |
-| Cubase | — | ✕ 不接收 · [依据公开资料](https://www.soundonsound.com/techniques/cubase-synchronisation-options) | ○ | 尚未确认 | 尚未确认 |
+| Cubase | ○(Cubase Pro 16) · [依据公开资料](https://www.steinberg.help/r/cubase-pro/16.0/en/cubase_nuendo/topics/synchronization/synchronization_ableton_link_c.html) | ✕ 不接收 · [依据公开资料](https://www.steinberg.help/r/cubase-pro/16.0/en/cubase_nuendo/topics/settings_dialog/settings_dialog_transport_external_sync_sources_tab_r.html) | ○ | 尚未确认 | 尚未确认 |
 | Bitwig Studio | ○ | ○ | — | ○ | 已确认 (跟随) |
 
 ## 通用步骤 — 将 iPhone 连接到 Mac（MIDI 时钟、MTC）

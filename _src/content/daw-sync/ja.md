@@ -7,7 +7,7 @@
 | Logic Pro | ○(10.7.5 以降) · [公開資料による](https://support.apple.com/en-us/106014) | ✕ 受信しません | ○ | ○ | 確認済み (MTC · 追従) |
 | Pro Tools | ○(2020.9 以降) · [公開資料による](https://www.production-expert.com/home-page/2020/9/14/avid-pro-tools-first-20209-released-with-macos-catalina-and-ableton-link-support) | ✕ 受信しません | ○ | ○ | 確認済み (追従) |
 | Studio One / Studio Pro | — | ✕ 受信しません · [公開資料による](https://support.presonus.com/hc/en-us/articles/360045188372-Studio-One-6-MIDI-FAQ) | ○ | ○ | 確認済み (追従) |
-| Cubase | — | ✕ 受信しません · [公開資料による](https://www.soundonsound.com/techniques/cubase-synchronisation-options) | ○ | 未確認 | 未確認 |
+| Cubase | ○(Cubase Pro 16) · [公開資料による](https://www.steinberg.help/r/cubase-pro/16.0/en/cubase_nuendo/topics/synchronization/synchronization_ableton_link_c.html) | ✕ 受信しません · [公開資料による](https://www.steinberg.help/r/cubase-pro/16.0/en/cubase_nuendo/topics/settings_dialog/settings_dialog_transport_external_sync_sources_tab_r.html) | ○ | 未確認 | 未確認 |
 | Bitwig Studio | ○ | ○ | — | ○ | 確認済み (追従) |
 
 ## 共通 — iPhone を Mac につなぐ(MIDI クロック・MTC)
