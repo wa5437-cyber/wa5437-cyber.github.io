@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="naver-site-verification" content="47461b4d6caa40f7468eb8d719005d01d284c880">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>믹싱 콘솔 버스 구조 — AUX·그룹·VCA·매트릭스 차이와 레벨 계산 | ML Music Studio</title>
+<meta name="description" content="믹싱 콘솔의 억스·그룹·메인 버스와 매트릭스, VCA/DCA의 차이를 신호 흐름 기준으로 비교하고, 프리·포스트 페이더 선택과 VCA 레벨 계산, 시험 혼동 포인트를 정리했습니다.">
+<link rel="canonical" href="https://mlmusicstudio.co.kr/guides/mixing-console-bus-aux-group-vca-matrix.html">
+<meta name="theme-color" content="#f4f5f3">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ML Music Studio">
+<meta property="og:url" content="https://mlmusicstudio.co.kr/guides/mixing-console-bus-aux-group-vca-matrix.html">
+<meta property="og:title" content="믹싱 콘솔 버스 구조 — AUX·그룹·VCA·매트릭스 차이와 레벨 계산">
+<meta property="og:description" content="버스 종류 비교표, 프리·포스트 억스 개수 세기, VCA 레벨 합산 예시.">
+<meta property="og:image" content="https://mlmusicstudio.co.kr/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/guide.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2274337627237362" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "믹싱 콘솔 버스 구조 — AUX·그룹·VCA·매트릭스 차이와 레벨 계산",
+  "description": "억스·그룹·메인 버스, 매트릭스, VCA/DCA의 차이와 레벨 계산, 시험 혼동 포인트.",
+  "inLanguage": "ko",
+  "image": "https://mlmusicstudio.co.kr/og-image.png",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": { "@type": "Person", "name": "이효섭", "url": "https://mlmusicstudio.co.kr/about/" },
+  "publisher": { "@type": "Organization", "name": "ML Music Studio", "logo": { "@type": "ImageObject", "url": "https://mlmusicstudio.co.kr/og-image.png" } },
+  "mainEntityOfPage": "https://mlmusicstudio.co.kr/guides/mixing-console-bus-aux-group-vca-matrix.html"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header"><div class="wrap bar"><a class="brand" href="/">ML Music Studio</a><nav class="site-nav" aria-label="주 메뉴"><details class="menu"><summary>메뉴</summary><ul class="nav"><li><a href="/work/">작업</a></li><li><a href="/studio/">녹음실</a></li><li><a href="/apps/">앱</a></li><li><a href="/tools/">웹 도구</a></li><li><a href="/plugins/">플러그인</a></li><li><a href="/guides/" aria-current="page">가이드</a></li></ul></details><ul class="nav nav-wide"><li><a href="/work/">작업</a></li><li><a href="/studio/">녹음실</a></li><li><a href="/apps/">앱</a></li><li><a href="/tools/">웹 도구</a></li><li><a href="/plugins/">플러그인</a></li><li><a href="/guides/" aria-current="page">가이드</a></li></ul></nav></div></header>
+
+<main class="wrap" id="main" tabindex="-1">
+<article class="article">
+  <div class="crumb"><a href="/guides/">가이드</a> / 도구 가이드</div>
+  <h1>믹싱 콘솔 버스 구조 — AUX·그룹·VCA·매트릭스</h1>
+  <div class="meta">도구 가이드 · 약 5분</div>
+
+  <p class="lede">믹싱 콘솔의 출력 섹션은 이름이 많아 복잡해 보이지만, 기준 하나로 정리됩니다. 오디오가 실제로 합쳐져 흐르는 경로인가, 아니면 레벨만 조종하는 제어인가입니다. 앞쪽이 버스(bus)이고, 뒤쪽이 VCA·DCA입니다.</p>
+
+  <h2>버스의 종류와 역할</h2>
+  <p>버스는 여러 입력 채널의 신호를 합산해 한 출력으로 내보내는 공통 경로입니다. 어느 버스로 보낼지는 채널의 라우팅(어사인) 스위치와 억스 센드 노브가 정합니다. 무대예술전문인 표준교재는 출력단을 억스 버스, 그룹 버스, 메인 버스, 매트릭스로 구분합니다.</p>
+  <table class="data">
+<tr><th>이름</th><th>재료(입력)</th><th>오디오가 흐르는가</th><th>출력 단자</th><th>주 용도</th></tr>
+<tr><td>억스 버스</td><td>채널별 억스 센드</td><td>예</td><td>있음</td><td>무대 모니터, 효과기 송출</td></tr>
+<tr><td>그룹 버스</td><td>어사인한 일부 채널</td><td>예</td><td>있음</td><td>악기군 묶음, 묶음 단위 처리</td></tr>
+<tr><td>메인 버스</td><td>채널·그룹</td><td>예</td><td>있음</td><td>메인 스피커(LR·ST·MASTER)</td></tr>
+<tr><td>매트릭스</td><td>그룹·메인 등 출력</td><td>예</td><td>있음</td><td>보조 스피커, 페이징, 녹음·중계</td></tr>
+<tr><td>VCA / DCA</td><td>(신호 없음)</td><td>아니오</td><td>없음</td><td>여러 채널 레벨 원격 제어</td></tr>
+  </table>
+
+  <h2>억스 — 프리 페이더와 포스트 페이더</h2>
+  <p>억스 센드는 채널 페이더의 앞(pre)이나 뒤(post)에서 신호를 분기합니다. 프리 페이더는 채널 페이더와 무관하게 일정한 양이 나가므로, 객석용 메인 믹스와 독립적으로 유지해야 하는 무대 모니터에 씁니다. 포스트 페이더는 채널 페이더를 따라 양이 변하므로, 원음과 비율이 유지되어야 하는 리버브·딜레이 송출에 씁니다. 교재 기준으로 억스 버스 하나는 효과기 하나 또는 모니터 회로 하나와 1 대 1로 연결하는 것이 보통입니다.</p>
+  <div class="formula">
+    필요한 억스 수 = 개별 모니터 믹스 수(프리) + 효과기 수(포스트)
+  </div>
+  <div class="example">
+    <h3>예시 — 6인조 밴드, 개별 모니터 6개, 효과기 2대</h3>
+    <p>프리 페이더 억스 6개 + 포스트 페이더 억스 2개 = 억스 버스 8개가 필요합니다. 인이어처럼 스테레오 모니터를 쓰면 한 사람당 억스 2개(스테레오 1쌍)로 계산이 달라집니다.</p>
+  </div>
+
+  <h2>그룹과 VCA의 차이</h2>
+  <p>그룹 페이더는 채널들이 합쳐진 믹스 신호 자체를 조절합니다. 신호가 지나가므로 출력 단자가 있고, 묶음 전체에 컴프레서나 EQ를 걸 수 있습니다. VCA(voltage controlled amplifier) 페이더는 신호가 지나가지 않고, 배정된 채널들의 레벨을 원격으로 함께 움직입니다. 그래서 물리적인 출력 단자가 없습니다. 디지털 콘솔의 DCA는 제어 방식만 디지털일 뿐 기능은 같습니다.</p>
+  <div class="formula">
+    채널의 실제 레벨(dB) = 채널 페이더(dB) + 배정된 VCA 페이더들의 합(dB)
+  </div>
+  <div class="example">
+    <h3>예시 — VCA 레벨 합산</h3>
+    <p>채널 페이더 −5 dB, VCA −3 dB → 실제 레벨 −8 dB. 한 채널을 VCA 두 개에 배정하고 각각 −3 dB와 +3 dB에 두면 합이 0 dB라 변화가 없습니다. 두 VCA가 −6 dB와 −9 dB라면 채널은 15 dB 내려갑니다.</p>
+  </div>
+  <p>VCA는 채널 레벨을 움직이는 것과 같으므로 포스트 페이더 억스로 가는 양도 함께 변합니다. 그룹 페이더는 합산 뒤의 신호만 줄이기 때문에, 그룹만 내리면 채널에서 효과기로 가던 신호는 남아 리버브 리턴이 그대로 들릴 수 있습니다. 프리 페이더 억스는 두 경우 모두 영향을 받지 않습니다.</p>
+
+  <h2>매트릭스 — 출력을 재료로 하는 믹서</h2>
+  <p>매트릭스는 그룹·메인 같은 출력을 다시 입력으로 받아 새 밸런스로 섞습니다. 교재가 드는 일반 용도는 프런트 필·언더 발코니·서라운드 등 보조 스피커 출력, 분장실·CCTV용 페이징 출력, 비확성 음원을 더한 송출·녹음 출력, 실황 녹화·중계 출력입니다. 스피커 구역마다 필요한 밸런스가 다를 때 입력 채널을 건드리지 않고 출력 단계에서 해결하는 수단입니다.</p>
+
+  <h2>세션 틀로 정리하기</h2>
+  <ul>
+    <li>악기군별 그룹(드럼·악기·보컬)을 메인으로 라우팅</li>
+    <li>포스트 페이더 억스는 효과기 수만큼(리버브·딜레이)</li>
+    <li>프리 페이더 억스는 모니터 믹스 수만큼</li>
+    <li>VCA/DCA는 공연 중 자주 함께 움직이는 묶음 기준으로 배정</li>
+  </ul>
+  <p>DAW에서는 그룹이 서브믹스 트랙, 포스트 억스가 센드·리턴 트랙에 해당합니다. 레벨 기준을 함께 정해 두려면 <a class="inline" href="/guides/gain-staging-basics.html">게인 스테이징 가이드</a>를 참고하세요.</p>
+
+  <h2>시험에서 자주 헷갈리는 점</h2>
+  <ul>
+    <li><strong>VCA를 출력단으로 고른다.</strong> VCA는 신호가 흐르지 않는 제어 기능이라 출력 단자가 없습니다. "출력단이 아닌 것", "물리적 출력 단자가 없는 것"의 답입니다.</li>
+    <li><strong>억스 리턴을 버스·출력으로 본다.</strong> 리턴은 효과기에서 돌아오는 입력입니다. 억스 센드·그룹 아웃·스테레오 아웃이 버스입니다.</li>
+    <li><strong>프리와 포스트를 바꿔 외운다.</strong> 모니터는 프리, 효과기는 포스트입니다.</li>
+    <li><strong>매트릭스를 입력 채널 믹서로 본다.</strong> 매트릭스의 재료는 그룹·메인 등 출력입니다.</li>
+  </ul>
+
+  <div class="callout">
+    <div class="ico">🎛️</div>
+    <div class="body">
+      <b>이펙트 듣기</b>
+      <p>포스트 억스로 보내는 리버브와 딜레이가 원음에 어떻게 더해지는지 같은 소스로 비교해 보세요.</p>
+      <a href="/effects-listening.html">▸ 이펙트 듣기 열기</a>
+    </div>
+  </div>
+
+  <div class="related">
+    <h2>이어서 읽기</h2>
+    <a href="/guides/gain-staging-basics.html">게인 스테이징 기본 — 헤드룸과 노이즈 플로어 사이 <span>· 도구 가이드</span></a>
+    <a href="/guides/reverb-delay-chorus-explained.html">Reverb·Delay·Chorus·Flanger·Phaser 차이 — 시간 기반 이펙트 구분 <span>· 도구 가이드</span></a>
+    <a href="/guides/sidechain-compression-ducking.html">사이드체인 컴프레션과 더킹 — 키 신호·게인 리덕션·Release 설정 <span>· 도구 가이드</span></a>
+    <a href="/guides/">가이드 전체 보기 <span>· ML Music Studio</span></a>
+  </div>
+
+  <!-- author-box -->
+  <aside class="author-box" aria-label="글쓴이">
+    <div class="who"><strong>이효섭</strong> · 사운드 엔지니어</div>
+    <p>ML Music Studio를 운영하며, 현장에서 쓰는 앱과 웹 도구를 만듭니다.</p>
+    <p class="meta"><a href="/about/">글쓴이 소개</a> · 게시 2026-12-18</p>
+  </aside>
+  <!-- /author-box -->
+</article>
+</main>
+
+<footer class="site-footer"><div class="wrap foot-grid"><div class="foot-brand"><a class="brand" href="/">ML Music Studio</a><p class="foot-tag">서울 용산의 녹음·믹싱·마스터링 스튜디오입니다. 현장에서 쓰는 앱과 웹 도구도 만듭니다.</p></div><div class="foot-col"><p class="foot-h">작업</p><ul class="foot-links"><li><a href="/work/">작업</a></li><li><a href="/about/">소개</a></li></ul></div><div class="foot-col"><p class="foot-h">스튜디오</p><ul class="foot-links"><li><a href="/studio/">녹음실</a></li><li><a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9B%90%ED%9A%A8%EB%A1%9C4%EA%B0%80%20120-3" rel="noopener">오시는 길</a></li></ul></div><div class="foot-col"><p class="foot-h">제품</p><ul class="foot-links"><li><a href="/apps/">앱</a></li><li><a href="/tools/">웹 도구</a></li><li><a href="/plugins/">플러그인</a></li><li><a href="/guides/">가이드</a></li><li><a href="https://software.mlmusicstudio.co.kr/ko/" rel="noopener">제품 사이트(플러그인·구매)</a></li></ul></div><div class="foot-col"><p class="foot-h">문의</p><ul class="foot-links"><li><a href="/contact/">문의 안내</a></li><li><a href="https://open.kakao.com/o/sQhjCeZb" rel="noopener">카카오톡으로 문의</a></li><li><a href="mailto:wa547@hanmail.net">wa547@hanmail.net</a></li><li><a href="https://www.instagram.com/mlmusic_studio/" rel="noopener">Instagram</a></li><li><a href="/privacy/">개인정보처리방침</a></li></ul></div></div><div class="wrap"><p class="copy">© 2026 ML Music Studio</p><p class="biz">상호 엠엘뮤직스튜디오(ML Music Studio) · 대표 이효섭 · 사업자등록번호 163-05-01983 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=1630501983" rel="noopener">[사업자정보 확인]</a> · 통신판매업 신고 제2026-안양동안-1060호 · 주소 경기도 안양시 동안구 · 이메일 wa547@hanmail.net, wa5437@gmail.com</p></div></footer>
+
+</body>
+</html>
