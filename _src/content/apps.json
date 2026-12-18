@@ -244,7 +244,31 @@
       },
       "appstore": "https://apps.apple.com/kr/app/temposcope/id6808620681",
       "play": null,
-      "legal": null
+      "legal": null,
+      "extra_links": [
+        {
+          "url": {
+            "ko": "/apps/temposcope/daw-sync/",
+            "en": "/en/apps/temposcope/daw-sync/",
+            "ja": "/ja/apps/temposcope/daw-sync/",
+            "zh-Hans": "/zh-Hans/apps/temposcope/daw-sync/",
+            "es": "/es/apps/temposcope/daw-sync/",
+            "de": "/de/apps/temposcope/daw-sync/",
+            "fr": "/fr/apps/temposcope/daw-sync/",
+            "pt-BR": "/pt-BR/apps/temposcope/daw-sync/"
+          },
+          "label": {
+            "ko": "DAW 연결 방법",
+            "en": "Connect your DAW",
+            "ja": "DAWとの接続方法",
+            "zh-Hans": "连接 DAW 的方法",
+            "es": "Conectar con tu DAW",
+            "de": "Mit der DAW verbinden",
+            "fr": "Connecter votre DAW",
+            "pt-BR": "Conectar à sua DAW"
+          }
+        }
+      ]
     }
   ]
 }
