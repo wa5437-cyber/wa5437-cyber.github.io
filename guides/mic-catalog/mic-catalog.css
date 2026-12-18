@@ -1,5 +1,7 @@
 .wrap.wide{max-width:960px}
 .note{font-size:14px;color:var(--text-secondary);background:var(--soft);border-radius:8px;padding:12px 14px;margin:0 0 24px;line-height:1.6}
+.finder-link{margin:0 0 8px;font-size:16px}
+.finder-link a{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .makers{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .makers{grid-auto-rows:1fr}
 .makers li{display:flex}
