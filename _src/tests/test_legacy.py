@@ -261,6 +261,20 @@ def strip_chrome(text):
     return text.replace('href="/#apps"', 'href="/apps/"').replace('href="/#tools"', 'href="/tools/"')
 
 
+RELATED_LINE = re.compile(r'    <a href="/guides/[^"]+">[^<]+ <span>· [^<]+</span></a>')
+
+
+def drop_added_related(now, before):
+    """'이어서 읽기' 칸은 줄 추가만 허용(12/18 주간회의): 변환 전에 없던 가이드 링크 줄만 뺀다.
+
+    옛 줄을 지우거나 바꾸면 그 줄이 now 에 없어 비교가 그대로 실패한다. 정해진 꼴이 아닌 줄도 빼지 않는다."""
+    old = set(before.split("\n"))
+
+    def keep(m):
+        return "\n".join(l for l in m.group(0).split("\n") if l in old or not RELATED_LINE.fullmatch(l))
+    return re.sub(r'  <div class="related">.*?</div>', keep, now, flags=re.S)
+
+
 EXPANDED_GUIDES = {"eq-types-and-q.html", "line-array-basics.html", "speaker-impedance-matching.html",
                    "decibel-formulas-and-units.html", "spl-inverse-square-law.html",
                    "31-band-eq-standard-frequencies.html", "delay-tower-alignment.html",
@@ -297,8 +311,9 @@ class BodyAndDatesTests(unittest.TestCase):
                 continue  # 10/17 본문을 일부러 보강한 글은 변환 전 본문과 달라진다
             now = strip_chrome(src(name))
             if name == "index.html":  # 변환 뒤에 추가된 가이드의 목록 항목은 비교에서 뺀다
-                # 가이드는 /guides/<slug>.html 또는 폴더형 /guides/<slug>/ (11/8 마이크 도감) 두 꼴이 있다
-                for slug, tail in re.findall(r'<a href="/guides/([^"/]+)(\.html|/)">', now):
+                # 가이드는 /guides/<slug>.html 또는 폴더형 /guides/<slug>/ (11/8 마이크 도감) 두 꼴이 있다.
+                # 폴더 안 쪽(/guides/mic-catalog/finder.html)도 같은 규칙으로 본다
+                for slug, tail in re.findall(r'<a href="/guides/([^"]+?)(\.html|/)">', now):
                     path = "guides/%s.html" % slug if tail == ".html" else "guides/%s" % slug
                     if subprocess.run(["git", "cat-file", "-e", "09605f1~1:" + path],
                                       cwd=str(ROOT), capture_output=True).returncode != 0:
@@ -308,7 +323,21 @@ class BodyAndDatesTests(unittest.TestCase):
             before = strip_chrome(r.stdout)
             if name == "index.html":  # 목록 페이지는 광고를 뺐다(읽을거리 페이지에만 광고)
                 before = re.sub(r'<script async src="https://pagead2\.googlesyndication\.com/[^"]*"[^>]*></script>\n?', "", before)
-            self.assertEqual(now, before, name)
+            self.assertEqual(drop_added_related(now, before), before, name)
+
+    def test_related_box_allows_added_lines_only(self):
+        """추가는 통과, 지우기·바꾸기·순서 바꾸기·다른 꼴·칸 밖 추가는 막힌다."""
+        a = '    <a href="/guides/a.html">가 <span>· 도구 가이드</span></a>\n'
+        b = '    <a href="/guides/b.html">나 <span>· 믹싱·측정</span></a>\n'
+        new = '    <a href="/guides/mic-catalog/finder.html">새 글 <span>· 도구 가이드</span></a>\n'
+        page = '<p>본문</p>\n  <div class="related">\n    <h4>이어서 읽기</h4>\n%s  </div>\n<p>끝</p>\n'
+        before = page % (a + b)
+        for ok in (a + b, a + new + b, new + a + b, a + b + new):
+            self.assertEqual(drop_added_related(page % ok, before), before)
+        for bad in (a, new + b, a.replace("가 <", "다 <") + b, b + a, a + a + b,
+                    a + b + '    <p>덧붙인 글</p>\n', a + b + new.replace("/guides/", "https://example.com/")):
+            self.assertNotEqual(drop_added_related(page % bad, before), before, bad)
+        self.assertNotEqual(drop_added_related(before + new, before), before)
 
 
 class GuideDatesTests(unittest.TestCase):
