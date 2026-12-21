@@ -30,7 +30,7 @@
   "inLanguage": "ko",
   "image": "https://mlmusicstudio.co.kr/og-image.png",
   "datePublished": "2026-08-30",
-  "dateModified": "2026-08-30",
+  "dateModified": "2026-12-21",
   "author": { "@type": "Person", "name": "이효섭", "url": "https://mlmusicstudio.co.kr/about/" },
   "publisher": { "@type": "Organization", "name": "ML Music Studio", "logo": { "@type": "ImageObject", "url": "https://mlmusicstudio.co.kr/og-image.png" } },
   "mainEntityOfPage": "https://mlmusicstudio.co.kr/guides/reading-lufs-loudness.html"
@@ -70,7 +70,7 @@
   <p>대부분 <strong>−14 LUFS(Integrated)</strong> 근처로 수렴했습니다. 곡이 목표보다 크면 내려서 재생하고, 작으면 (플랫폼에 따라) 올리거나 그대로 둡니다.</p>
   <table class="data">
 <tr><th>대상</th><th>목표 Integrated</th><th>메모</th></tr>
-<tr><td>Spotify</td><td>−14 LUFS</td><td>크면 내림. 작으면 노멀 모드에선 안 올림</td></tr>
+<tr><td>Spotify</td><td>−14 LUFS</td><td>크면 내림. 작으면 피크 여유만큼 올림(1 dB 남김)</td></tr>
 <tr><td>YouTube</td><td>−14 LUFS</td><td>크면 내림. 작아도 올리지 않음</td></tr>
 <tr><td>Apple Music</td><td>−16 LUFS</td><td>Sound Check on 기준</td></tr>
 <tr><td>Amazon Music</td><td>−14 LUFS</td><td>−9~−13 LUFS 권장 마스터</td></tr>
@@ -81,7 +81,7 @@
   <div class="example">
     <h3>정규화가 실제로 하는 일</h3>
     <p>내 마스터가 <strong>−8 LUFS</strong>(요즘 흔한 "라우드"한 팝)라고 하면, Spotify는 재생 시 <strong>−6 dB</strong>를 그냥 깎아 −14로 맞춥니다. 옆 곡이 −14로 만든 마스터라면 <strong>둘의 재생 음량이 같아집니다.</strong> 결국 −8까지 밀어 넣느라 희생한 다이내믹·트랜지언트만 손해입니다.</p>
-    <p>반대로 −18 LUFS로 얌전하게 만들면 Spotify·YouTube는 안 올려주므로 옆 곡보다 4 dB 작게 들립니다. 목표(−14) 부근에 두는 게 안전합니다.</p>
+    <p>반대로 −18 LUFS로 얌전하게 만들면 YouTube는 올려 주지 않아 옆 곡보다 4 dB 작게 들립니다. Spotify는 피크 여유가 있을 때만 그만큼 올려 줍니다. 목표(−14) 부근에 두는 게 안전합니다.</p>
   </div>
 
   <div class="callout">
@@ -130,7 +130,7 @@
   <aside class="author-box" aria-label="글쓴이">
     <div class="who"><strong>이효섭</strong> · 사운드 엔지니어</div>
     <p>ML Music Studio를 운영하며, 현장에서 쓰는 앱과 웹 도구를 만듭니다.</p>
-    <p class="meta"><a href="/about/">글쓴이 소개</a> · 게시 2026-08-30</p>
+    <p class="meta"><a href="/about/">글쓴이 소개</a> · 게시 2026-08-30 · 최종 수정 2026-12-21</p>
   </aside>
   <!-- /author-box -->
 </article>

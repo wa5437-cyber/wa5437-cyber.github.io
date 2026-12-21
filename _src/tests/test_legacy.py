@@ -285,7 +285,9 @@ EXPANDED_GUIDES = {"eq-types-and-q.html", "line-array-basics.html", "speaker-imp
                    "limiter-vs-compressor.html", "spl-meter-weighting-fast-slow-leq.html",
                    "stage-sound-cert-study-plan.html", "umik-1-calibration-file.html",
                    # 11/12 시험 가이드 통계 기준 명시(5f9b736)
-                   "stage-sound-exam-scoring.html"}
+                   "stage-sound-exam-scoring.html",
+                   # 12/21 Spotify 는 작은 곡을 피크 여유만큼 올림(공식 문서) — 표·본문 정정
+                   "reading-lufs-loudness.html"}
 
 
 class BodyAndDatesTests(unittest.TestCase):
