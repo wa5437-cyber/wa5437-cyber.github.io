@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/assets/guide.css">
 <link rel="stylesheet" href="/guides/mic-catalog/mic-finder.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "마이크 추천기 — 용도·예산으로 고르는 마이크", "description": "용도·예산·방 환경·연결 방식을 고르면 맞는 마이크 3종을 추천합니다. 일반용 20종, 전문가용 33종. 추천 결과에서 마이크 도감의 스펙·지향성으로 바로 이어집니다.", "inLanguage": "ko", "image": "https://mlmusicstudio.co.kr/og-image.png", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Person", "name": "이효섭", "url": "https://mlmusicstudio.co.kr/about/"}, "publisher": {"@type": "Organization", "name": "ML Music Studio", "logo": {"@type": "ImageObject", "url": "https://mlmusicstudio.co.kr/og-image.png"}}, "mainEntityOfPage": "https://mlmusicstudio.co.kr/guides/mic-catalog/finder.html"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "마이크 추천기 — 용도·예산으로 고르는 마이크", "description": "용도·예산·방 환경·연결 방식을 고르면 맞는 마이크 3종을 추천합니다. 일반용 20종, 전문가용 33종. 추천 결과에서 마이크 도감의 스펙·지향성으로 바로 이어집니다.", "inLanguage": "ko", "image": "https://mlmusicstudio.co.kr/og-image.png", "datePublished": "2026-12-18", "dateModified": "2026-12-22", "author": {"@type": "Person", "name": "이효섭", "url": "https://mlmusicstudio.co.kr/about/"}, "publisher": {"@type": "Organization", "name": "ML Music Studio", "logo": {"@type": "ImageObject", "url": "https://mlmusicstudio.co.kr/og-image.png"}}, "mainEntityOfPage": "https://mlmusicstudio.co.kr/guides/mic-catalog/finder.html"}
 </script>
 </head>
 <body>
@@ -206,7 +206,7 @@
           uses: { vocal: 5, broadcast: 3, live: 1, instrument: 4 }, noise: 2, detail: 4,
           character: "따뜻하고 빈티지한 색채가 있는 보컬 톤이에요.",
           caution: "색채가 있어 모든 목소리에 맞지는 않아요." },
-        { name: "Warm Audio WA-47jr", type: "콘덴서", pattern: "카디오이드", conn: "xlr", band: 2, pop: 74,
+        { name: "Warm Audio WA-47jr", type: "콘덴서", pattern: "멀티패턴", conn: "xlr", band: 2, pop: 74,
           uses: { vocal: 5, broadcast: 3, live: 1, instrument: 4 }, noise: 1, detail: 4,
           character: "47 계열의 따뜻함을 노린 FET 콘덴서예요.",
           caution: "저역이 풍성해 방 반향이 있으면 뭉칠 수 있어요." },
@@ -318,12 +318,12 @@
           selfNoise: "7 dB-A", maxSpl: "138 dB", power: "팬텀파워 48V",
           character: "자체 노이즈가 매우 낮고 출력이 커서, 조용한 보컬도 깨끗하게 잡아요.",
           caution: "고역이 밝은 편이라 치찰음이 강한 목소리에서는 각도 조절이 필요해요." },
-        { name: "AKG C414 XLII", type: "콘덴서", typeKey: "condenser", pattern: "멀티패턴", patternKey: "multi", conn: "xlr", band: 3, pop: 87,
+        { name: "AKG C414 XLII", type: "콘덴서", typeKey: "condenser", pattern: "멀티패턴", patternKey: "multi", hasSuper: true, conn: "xlr", band: 3, pop: 87,
           uses: { vocal: 5, broadcast: 3, live: 2, instrument: 5 }, spl: 4, gain: 1, detail: 5,
           selfNoise: "6 dB-A", maxSpl: "140 dB (패드 시 158 dB)", power: "팬텀파워 48V",
           character: "패턴 9단계와 패드를 갖춰 보컬부터 오버헤드까지 다 받는 만능형이에요.",
           caution: "기능이 많은 만큼 패턴·패드 세팅을 의도대로 맞췄는지 확인이 필요해요." },
-        { name: "Austrian Audio OC818", type: "콘덴서", typeKey: "condenser", pattern: "멀티패턴", patternKey: "multi", conn: "xlr", band: 3, pop: 80,
+        { name: "Austrian Audio OC818", type: "콘덴서", typeKey: "condenser", pattern: "멀티패턴", patternKey: "multi", hasSuper: true, conn: "xlr", band: 3, pop: 80,
           uses: { vocal: 5, broadcast: 3, live: 1, instrument: 5 }, spl: 5, gain: 1, detail: 5,
           selfNoise: "9 dB-A", maxSpl: "148 dB (패드 시 158 dB)", power: "팬텀파워 48V",
           character: "C414 계열 캡슐을 현대적으로 다듬어, 고음압에도 여유 있고 디테일이 살아 있어요.",
@@ -383,7 +383,7 @@
           selfNoise: "7 dB-A", maxSpl: "140 dB", power: "팬텀파워 48V",
           character: "셀프노이즈가 낮고 고역이 맑은, 보컬 중심의 실속형 콘덴서예요.",
           caution: "방 소음과 반향에 민감해요." },
-        { name: "Warm Audio WA-47jr", type: "콘덴서", typeKey: "condenser", pattern: "카디오이드", patternKey: "cardioid", conn: "xlr", band: 2, pop: 74,
+        { name: "Warm Audio WA-47jr", type: "콘덴서", typeKey: "condenser", pattern: "멀티패턴", patternKey: "multi", conn: "xlr", band: 2, pop: 74,
           uses: { vocal: 5, broadcast: 3, live: 1, instrument: 4 }, spl: 3, gain: 1, detail: 4,
           selfNoise: "9 dB-A", maxSpl: "147 dB (패드 시 157 dB)", power: "팬텀파워 48V",
           character: "47 계열의 따뜻함을 노린 FET 콘덴서로, 저역이 풍성한 보컬 톤이에요.",
@@ -732,7 +732,7 @@
         if (pattern === "any") score += 10;
         else if (mic.patternKey === pattern) score += 18;
         else if (mic.patternKey === "multi" && (pattern === "cardioid" || pattern === "omni")) score += 15;
-        else if (mic.patternKey === "multi" && pattern === "super") score += 12;
+        else if (mic.patternKey === "multi" && pattern === "super") score += mic.hasSuper ? 12 : 6; /* 좁은 패턴이 없는 멀티패턴은 카디오이드와 같게 */
         else if (mic.patternKey === "fig8" && pattern === "multi") score += 6;
         else if (mic.patternKey === "super" && pattern === "cardioid") score += 8;
         else if (mic.patternKey === "cardioid" && pattern === "super") score += 6;
@@ -773,6 +773,8 @@
 
         if (pattern !== "any" && mic.patternKey === pattern) {
           list.push("원하신 " + PATTERN_LABEL[pattern] + " 패턴 그대로예요.");
+        } else if (pattern === "super" && mic.patternKey === "multi") {
+          if (mic.hasSuper) list.push("멀티패턴이라 슈퍼카디오이드에 가까운 좁은 패턴(하이퍼카디오이드)으로도 쓸 수 있어요.");
         } else if (pattern !== "any" && mic.patternKey === "multi") {
           list.push("멀티패턴이라 " + PATTERN_LABEL[pattern] + "(으)로 설정해 쓸 수 있어요.");
         } else if (mic.typeKey === "ribbon" && mic.patternKey === "fig8" && pattern !== "any") {
