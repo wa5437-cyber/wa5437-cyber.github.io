@@ -18,7 +18,7 @@
 ## Ableton Live ✅
 **Ableton Link (무료)**
 1. Live: 설정 → Link, Tempo & MIDI → Link 켜기. 위쪽 막대에 「LINK」 단추가 보이면 누릅니다.
-2. TempoScope: 메트로놈 설정 → 「Ableton Link」 켜기. 같은 와이파이(맥은 같은 맥도 됨)여야 합니다.
+2. TempoScope: 「메트로놈」 → 「Ableton Link」 켜기. 같은 와이파이(맥은 같은 맥도 됨)여야 합니다.
 3. 둘 중 어디서 템포를 바꿔도 같이 바뀝니다.
 
 **MIDI 클럭 보내기 (Pro) — Live 가 앱을 따라옴**
@@ -35,7 +35,7 @@
 - MIDI 클럭은 받지 않습니다. **Ableton Link** 또는 **MTC** 를 쓰세요.
 - MTC: 파일 > 프로젝트 설정 > 동기화 > 일반에서 「동기화 모드」를 MTC 로 바꾸고 「외부 동기화 및 탭 템포 자동 활성화」를 켭니다. 입력 포트는 따로 고르지 않아도 됩니다. TempoScope 에서는 「MIDI 클럭 보내기」·「MTC(타임코드)도 보내기」·「첫 박을 01:00:00:00 으로」를 켭니다(Logic 1마디 = 01:00:00:00).
 - Logic 의 템포·프레임 속도를 TempoScope 와 같게 맞춥니다(MTC 는 위치만 알림).
-- DAW 클럭 따라가기 (Pro, 앱이 Logic 을 따라옴): 파일 > 프로젝트 설정 > 동기화… > MIDI 에서 대상 「TempoScope Clock In」의 「클럭」을 체크합니다. TempoScope 에서 「DAW 클럭 따라가기」를 켜고 Logic 에서 재생합니다.
+- DAW 클럭 따라가기 (Pro, 앱이 Logic 을 따라옴): 파일 > 프로젝트 설정 > 동기화… > MIDI 에서 대상 「TempoScope Clock In」의 「클락」을 체크합니다. TempoScope 에서 「DAW 클럭 따라가기」를 켜고 Logic 에서 재생합니다.
 
 ## Pro Tools
 - MIDI 클럭은 받지 않습니다. **Ableton Link** 또는 **MTC**.

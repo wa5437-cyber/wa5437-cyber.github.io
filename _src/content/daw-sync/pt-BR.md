@@ -18,7 +18,7 @@
 ## Ableton Live ✅
 **Ableton Link (grátis)**
 1. Live: Settings → Link, Tempo & MIDI → ative o Link. Se o botão «LINK» aparecer na barra superior, clique nele.
-2. TempoScope: ajustes do metrônomo → ative «Ableton Link». Os dois precisam estar no mesmo Wi-Fi (no mesmo Mac também funciona).
+2. TempoScope: Metrônomo → ative «Ableton Link». Os dois precisam estar no mesmo Wi-Fi (no mesmo Mac também funciona).
 3. Mudando o andamento em um, o outro acompanha.
 
 **Enviar MIDI Clock (Pro) — o Live acompanha o app**

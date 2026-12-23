@@ -18,7 +18,7 @@
 ## Ableton Live ✅
 **Ableton Link（免费）**
 1. Live：Settings → Link, Tempo & MIDI → 打开 Link。若顶部栏出现「LINK」按钮，请点按它。
-2. TempoScope：节拍器设置 → 打开「Ableton Link」。两者需处于同一 Wi-Fi（同一台 Mac 上也可以）。
+2. TempoScope：节拍器 → 打开「Ableton Link」。两者需处于同一 Wi-Fi（同一台 Mac 上也可以）。
 3. 在任一方更改速度，另一方会同步跟随。
 
 **发送 MIDI 时钟（Pro）— Live 跟随 App**

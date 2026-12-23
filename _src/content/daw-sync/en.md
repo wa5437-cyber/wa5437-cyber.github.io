@@ -18,7 +18,7 @@
 ## Ableton Live ✅
 **Ableton Link (free)**
 1. Live: Settings → Link, Tempo & MIDI → turn Link on. If a “LINK” button appears in the top bar, click it.
-2. TempoScope: Metronome settings → turn on “Ableton Link”. Both must be on the same Wi-Fi (on a single Mac, the same Mac works too).
+2. TempoScope: Metronome → turn on “Ableton Link”. Both must be on the same Wi-Fi (on a single Mac, the same Mac works too).
 3. Change the tempo in either one and the other follows.
 
 **Send MIDI Clock (Pro) — Live follows the app**

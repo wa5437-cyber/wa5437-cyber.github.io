@@ -18,7 +18,7 @@
 ## Ableton Live ✅
 **Ableton Link(無料)**
 1. Live:Settings → Link, Tempo & MIDI → Link をオン。上部バーに「LINK」ボタンが表示されたらクリックします。
-2. TempoScope:メトロノーム設定 → 「Ableton Link」をオン。同じ Wi-Fi に接続している必要があります(同じ Mac 上でも使えます)。
+2. TempoScope:メトロノーム → 「Ableton Link」をオン。同じ Wi-Fi に接続している必要があります(同じ Mac 上でも使えます)。
 3. どちらでテンポを変えても、もう一方に反映されます。
 
 **MIDI クロックを送信(Pro)— Live がアプリに追従**

@@ -18,7 +18,7 @@
 ## Ableton Live ✅
 **Ableton Link (gratuit)**
 1. Live : Settings → Link, Tempo & MIDI → activez Link. Si le bouton « LINK » apparaît dans la barre du haut, cliquez dessus.
-2. TempoScope : réglages du métronome → activez « Ableton Link ». Les deux doivent être sur le même Wi-Fi (sur un seul Mac, c’est possible aussi).
+2. TempoScope : Métronome → activez « Ableton Link ». Les deux doivent être sur le même Wi-Fi (sur un seul Mac, c’est possible aussi).
 3. Si vous changez le tempo d’un côté, l’autre suit.
 
 **Envoyer l’horloge MIDI (Pro) — Live suit l’app**
