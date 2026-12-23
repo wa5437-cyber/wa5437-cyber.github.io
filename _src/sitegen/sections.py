@@ -99,7 +99,8 @@ WORKS_UI = {
     "ko": {"cols": ("연도", "아티스트", "작품", "역할"), "church": "교회·찬양"},
     "en": {"cols": ("Year", "Artist", "Work", "Role"), "church": "Worship",
            # 역할: 전체 문구가 여기 있으면 그대로, 아니면 낱말별로 옮겨 ", " 로 잇는다. 모르는 낱말은 한글 그대로(lang="ko").
-           "role_phrases": {"음악믹싱": "Score mixing", "음악 믹싱": "Score mixing", "믹싱 스튜디오": "Mixing (studio)"},
+           "role_phrases": {"음악믹싱": "Score mixing", "음악 믹싱": "Score mixing", "믹싱 스튜디오": "Mixing (studio)",
+                           "보컬 녹음": "Vocal recording", "오르간 녹음": "Organ recording"},
            "role_words": {"마스터링": "Mastering", "믹싱": "Mixing", "녹음": "Recording", "레코딩": "Recording"},
            "albums": {"싱글": "Single", "EP 첫 번째": "EP no.1", "EP 두 번째": "EP no.2"}},
 }

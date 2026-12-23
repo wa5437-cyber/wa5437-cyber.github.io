@@ -1,6 +1,14 @@
 {
  "works": [
   {
+   "year": 2025,
+   "artist": "영화 신의악단",
+   "title": "신의악단",
+   "album": null,
+   "role": "보컬 녹음",
+   "church": false
+  },
+  {
    "year": 2024,
    "artist": "배이성",
    "title": null,
@@ -95,6 +103,14 @@
    "album": "싱글",
    "role": "믹싱 마스터링",
    "church": true
+  },
+  {
+   "year": 2020,
+   "artist": "영화 이웃사촌",
+   "title": "이웃사촌",
+   "album": null,
+   "role": "오르간 녹음",
+   "church": false
   },
   {
    "year": 2020,
