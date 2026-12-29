@@ -282,10 +282,10 @@
       if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
     } catch(e) {}
     const nav = ((navigator.language || 'ko') + '').toLowerCase();
-    for (const code of ['ko','ja','en']) {
+    for (const code of SUPPORTED_LANGS) {
       if (nav.indexOf(code) === 0) return code;
     }
-    return 'en';  // 모르는 언어는 영어로(11/28, 한국어 브라우저는 위에서 ko)
+    return 'en';  // 이 쪽에 없는 언어는 영어로
   }
 
   document.addEventListener('DOMContentLoaded', function(){
