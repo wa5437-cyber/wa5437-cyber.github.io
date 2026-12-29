@@ -1,0 +1,128 @@
+{
+ "delay-calculator.html": [
+  [
+   "\"label_main_dist\": {\"ko\": \"메인 스피커 → 기준 지점 거리\", \"en\": \"Main speaker → reference point distance\", \"ja\": \"メインスピーカー→基準地点までの距離\", \"es\": \"Distancia de altavoz principal → punto de referencia\", \"zh\": \"主扬声器→基准点距离\"}",
+   "\"label_main_dist\": {\"ko\": \"무대 쪽 기준점 → 메인 스피커 거리\", \"en\": \"Stage-side reference point → main speaker distance\", \"ja\": \"ステージ側の基準点→メインスピーカーまでの距離\", \"es\": \"Distancia del punto de referencia (lado del escenario) → altavoz principal\", \"zh\": \"舞台侧基准点→主扬声器距离\"}"
+  ],
+  [
+   "\"zone_dist_label\": {\"ko\": \"딜레이 스피커 → 기준 지점 거리\", \"en\": \"Delay speaker → reference point distance\", \"ja\": \"ディレイスピーカー→基準地点までの距離\", \"es\": \"Altavoz de delay → distancia al punto de referencia\", \"zh\": \"延时扬声器→基准点距离\"}",
+   "\"zone_dist_label\": {\"ko\": \"무대 쪽 기준점 → 딜레이 스피커 거리\", \"en\": \"Stage-side reference point → delay speaker distance\", \"ja\": \"ステージ側の基準点→ディレイスピーカーまでの距離\", \"es\": \"Distancia del punto de referencia (lado del escenario) → altavoz de delay\", \"zh\": \"舞台侧基准点→延时扬声器距离\"}"
+  ],
+  [
+   "\"warn_calc_method\": {\"ko\": \"<b>계산 방식:</b> 딜레이 시간 = (딜레이 스피커 → 기준 지점 거리 − 메인 스피커 → 기준 지점 거리) ÷ 음속 + 프리시던스 오프셋. 값이 음수로 나오면 딜레이 스피커가 메인보다 기준 지점에서 더 멀다는 뜻이라 딜레이가 필요 없을 수 있습니다(0으로 처리하는 걸 권장). 프리시던스 오프셋(보통 10~20ms)은 딜레이 스피커 소리가 메인보다 살짝 늦게 도달하게 해, 청취자가 소리의 위치를 무대(메인 스피커) 쪽으로 인지하게 하는 하스 효과(Haas Effect) 보정값입니다.\", \"en\": \"<b>Calculation method:</b> Delay time = (delay speaker → reference point distance − main speaker → reference point distance) ÷ speed of sound + precedence offset. A negative result means the delay speaker is farther from the reference point than the main speaker, so delay may not be needed (we recommend treating it as 0). The precedence offset (typically 10–20ms) makes the delay speaker's sound arrive slightly later than the main, so listeners perceive the sound's location as coming from the stage (main speaker) — this is the Haas Effect correction value.\", \"ja\": \"<b>計算方法:</b> ディレイ時間 = (ディレイスピーカー→基準地点までの距離 − メインスピーカー→基準地点までの距離) ÷ 音速 + プリシデンスオフセット。値がマイナスになる場合、ディレイスピーカーの方が基準地点からメインより遠いことを意味し、ディレイが不要な場合があります(0として扱うことを推奨)。プリシデンスオフセット(通常10〜20ms)は、ディレイスピーカーの音がメインよりわずかに遅れて届くようにすることで、聴き手が音の位置をステージ(メインスピーカー)側と知覚するようにするハース効果の補正値です。\", \"es\": \"<b>Método de cálculo:</b> Tiempo de delay = (distancia del altavoz de delay al punto de referencia − distancia del altavoz principal al punto de referencia) ÷ velocidad del sonido + offset de precedencia. Un resultado negativo significa que el altavoz de delay está más lejos del punto de referencia que el principal, por lo que puede no necesitarse delay (se recomienda tratarlo como 0). El offset de precedencia (normalmente 10–20ms) hace que el sonido del altavoz de delay llegue un poco más tarde que el principal, para que los oyentes perciban la ubicación del sonido hacia el escenario (altavoz principal) — este es el valor de corrección del Efecto Haas.\", \"zh\": \"<b>计算方式：</b>延时时间 = (延时扬声器→基准点距离 − 主扬声器→基准点距离) ÷ 音速 + 优先效应偏移量。若结果为负数，表示延时扬声器离基准点比主扬声器更远，可能不需要延时(建议按0处理)。优先效应偏移量(通常10~20ms)会让延时扬声器的声音比主扬声器稍晚到达，使听众将声音的位置感知为来自舞台(主扬声器)方向 — 这是哈斯效应(Haas Effect)的修正值。\"}",
+   "\"warn_calc_method\": {\"ko\": \"<b>계산 방식:</b> 딜레이 시간 = (기준점 → 딜레이 스피커 거리 − 기준점 → 메인 스피커 거리) ÷ 음속 + 프리시던스 오프셋. 기준점은 메인 스피커 위치나 그보다 무대 뒤쪽의 한 점이고, 두 거리는 그 점에서 객석 방향으로 잽니다. 메인 스피커 위치를 기준점으로 삼으면 메인 거리는 0입니다. <b>듣는 자리에서 잰 거리는 넣지 마세요.</b> 값이 음수로 나오면 딜레이 스피커가 메인보다 기준점에 더 가깝다는 뜻이라 딜레이가 필요 없을 수 있습니다(0으로 처리하는 걸 권장). 프리시던스 오프셋(보통 10~20ms)은 딜레이 스피커 소리가 메인보다 살짝 늦게 도달하게 해, 청취자가 소리의 위치를 무대(메인 스피커) 쪽으로 인지하게 하는 하스 효과(Haas Effect) 보정값입니다.\", \"en\": \"<b>Calculation method:</b> Delay time = (reference point → delay speaker distance − reference point → main speaker distance) ÷ speed of sound + precedence offset. The reference point is the main speaker position or a point behind it on the stage side, and both distances are measured from that point toward the audience. If you use the main speaker position as the reference point, the main speaker distance is 0. <b>Do not enter distances measured from the listening position.</b> A negative result means the delay speaker is closer to the reference point than the main speaker, so delay may not be needed (we recommend treating it as 0). The precedence offset (typically 10–20ms) makes the delay speaker's sound arrive slightly later than the main, so listeners perceive the sound's location as coming from the stage (main speaker) — this is the Haas Effect correction value.\", \"ja\": \"<b>計算方法:</b> ディレイ時間 = (基準点→ディレイスピーカーまでの距離 − 基準点→メインスピーカーまでの距離) ÷ 音速 + プリシデンスオフセット。基準点はメインスピーカーの位置、またはそれよりステージ奥側の一点とし、2つの距離はその点から客席方向に測ります。メインスピーカーの位置を基準点にする場合、メインまでの距離は0です。<b>リスニング位置から測った距離は入力しないでください。</b>値がマイナスになる場合、ディレイスピーカーの方がメインより基準点に近いことを意味し、ディレイが不要な場合があります(0として扱うことを推奨)。プリシデンスオフセット(通常10〜20ms)は、ディレイスピーカーの音がメインよりわずかに遅れて届くようにすることで、聴き手が音の位置をステージ(メインスピーカー)側と知覚するようにするハース効果の補正値です。\", \"es\": \"<b>Método de cálculo:</b> Tiempo de delay = (distancia del punto de referencia al altavoz de delay − distancia del punto de referencia al altavoz principal) ÷ velocidad del sonido + offset de precedencia. El punto de referencia es la posición del altavoz principal o un punto detrás de él, hacia el escenario, y ambas distancias se miden desde ese punto hacia el público. Si usas la posición del altavoz principal como punto de referencia, su distancia es 0. <b>No introduzcas distancias medidas desde la posición de escucha.</b> Un resultado negativo significa que el altavoz de delay está más cerca del punto de referencia que el principal, por lo que puede no necesitarse delay (se recomienda tratarlo como 0). El offset de precedencia (normalmente 10–20ms) hace que el sonido del altavoz de delay llegue un poco más tarde que el principal, para que los oyentes perciban la ubicación del sonido hacia el escenario (altavoz principal) — este es el valor de corrección del Efecto Haas.\", \"zh\": \"<b>计算方式：</b>延时时间 = (基准点→延时扬声器距离 − 基准点→主扬声器距离) ÷ 音速 + 优先效应偏移量。基准点取主扬声器的位置，或其后方靠舞台一侧的某一点，两段距离都从该点朝观众席方向测量。若以主扬声器位置为基准点，主扬声器距离为0。<b>请勿输入从听音位置测得的距离。</b>若结果为负数，表示延时扬声器比主扬声器离基准点更近，可能不需要延时(建议按0处理)。优先效应偏移量(通常10~20ms)会让延时扬声器的声音比主扬声器稍晚到达，使听众将声音的位置感知为来自舞台(主扬声器)方向 — 这是哈斯效应(Haas Effect)的修正值。\"}"
+  ],
+  [
+   "메인 스피커 → 기준 지점 거리</label>",
+   "무대 쪽 기준점 → 메인 스피커 거리</label>"
+  ],
+  [
+   "딜레이 시간 = (딜레이 스피커 → 기준 지점 거리 − 메인 스피커 → 기준 지점 거리) ÷ 음속 + 프리시던스 오프셋.\n",
+   "딜레이 시간 = (기준점 → 딜레이 스피커 거리 − 기준점 → 메인 스피커 거리) ÷ 음속 + 프리시던스 오프셋.\n      기준점은 메인 스피커 위치나 그보다 무대 뒤쪽의 한 점이고, 두 거리는 그 점에서 객석 방향으로 잽니다. 메인 스피커 위치를 기준점으로 삼으면 메인 거리는 0입니다. <b>듣는 자리에서 잰 거리는 넣지 마세요.</b>\n"
+  ],
+  [
+   "      값이 음수로 나오면 딜레이 스피커가 메인보다 기준 지점에서 더 멀다는 뜻이라",
+   "      값이 음수로 나오면 딜레이 스피커가 메인보다 기준점에 더 가깝다는 뜻이라"
+  ],
+  [
+   "딜레이 시간 = (딜레이 스피커에서 기준 지점까지 거리 − 메인 스피커에서 기준 지점까지 거리) ÷ 음속 + Precedence Offset 입니다.",
+   "딜레이 시간 = (기준점에서 딜레이 스피커까지 거리 − 기준점에서 메인 스피커까지 거리) ÷ 음속 + Precedence Offset 입니다. 기준점은 메인 스피커 위치나 그보다 무대 뒤쪽의 한 점입니다."
+  ],
+  [
+   "기준 지점을 먼저 정합니다. 메인 스피커 위치를 기준으로 삼는다면 \"메인 스피커 → 기준 지점 거리\"를 0으로 두고,",
+   "기준점을 먼저 정합니다. 메인 스피커 위치를 기준점으로 삼는다면 \"무대 쪽 기준점 → 메인 스피커 거리\"를 0으로 두고,"
+  ],
+  [
+   "다른 지점을 기준으로 삼는다면 두 거리를 모두 그 지점에서 재야 합니다.",
+   "다른 점을 기준점으로 삼는다면 메인보다 무대 뒤쪽의 한 점을 고르고, 두 거리를 모두 그 점에서 재야 합니다."
+  ],
+  [
+   "<li><strong>기준 지점이 섞인다.</strong>",
+   "<li><strong>듣는 자리에서 거리를 잰다.</strong> 이 계산기는 무대 쪽 기준점에서 잰 거리를 씁니다. 듣는 자리에서 잰 거리를 넣으면 결과가 반대로 나와, 딜레이가 필요한데도 \"딜레이 불필요\"로 보일 수 있습니다.</li>\n      <li><strong>기준점이 섞인다.</strong>"
+  ],
+  [
+   "기준 지점과 입력한 거리의 의미가 맞는지 확인하세요.",
+   "듣는 자리에서 잰 거리를 넣은 것은 아닌지 확인하세요."
+  ],
+  [
+   "  function speedOfSoundMps(tempC){",
+   "  // 온도 칸이 비어 있으면(숫자가 아니면) 음향 계산기와 같이 20도로 본다. 0은 0도다.\n  function currentTempC(){\n    const n = parseFloat(tempInput.value);\n    return Number.isFinite(n) ? n : 20;\n  }\n\n  function speedOfSoundMps(tempC){"
+  ],
+  [
+   "<label>${window.i18n.t('zone_name_label')}</label>",
+   "<label data-i18n=\"zone_name_label\">${window.i18n.t('zone_name_label')}</label>"
+  ],
+  [
+   "<label>${window.i18n.t('zone_dist_label')}</label>",
+   "<label data-i18n=\"zone_dist_label\">${window.i18n.t('zone_dist_label')}</label>"
+  ],
+  [
+   "  document.addEventListener('i18nchange', () => {\n",
+   "  document.addEventListener('i18nchange', () => {\n    zoneList.querySelectorAll('.remove-btn').forEach(b => { b.title = window.i18n.t('zone_remove_title'); });\n"
+  ],
+  [
+   "    const tempC = parseFloat(tempInput.value) || 0;\n    const speed = speedOfSoundMps(tempC);\n",
+   "    const tempC = currentTempC();\n    const speed = speedOfSoundMps(tempC);\n"
+  ],
+  [
+   "    const tempC = parseFloat(tempInput.value) || 0;\n    const speed = speedOfSoundMps(tempC); // m/s\n",
+   "    const tempC = currentTempC();\n    const speed = speedOfSoundMps(tempC); // m/s\n"
+  ],
+  [
+   "    const tempC = parseFloat(tempInput.value) || 0;\n    let timeMs =",
+   "    const tempC = currentTempC();\n    let timeMs ="
+  ]
+ ],
+ "acoustics-calculator.html": [
+  [
+   "const tangentialFreqs = computeTangentialModes(speed, L, W, H, 3, 300);\n    const obliqueFreqs = computeObliqueModes(speed, L, W, H, 2, 300);",
+   "// 가장 낮은 10개는 방향마다 10차 안에 모두 들어온다. 그림까지 넉넉하게 20차로 두되, 큰 방에서 느려지지 않게 끝을 둔다.\n    const MODE_ORDER_MAX = 20;\n    const tangentialFreqs = computeTangentialModes(speed, L, W, H, MODE_ORDER_MAX, 300);\n    const obliqueFreqs = computeObliqueModes(speed, L, W, H, MODE_ORDER_MAX, 300);"
+  ],
+  [
+   "<h3>Room Modes 결과가 왜 4차까지만 나오나요?</h3>",
+   "<h3>축모드 표가 왜 4차까지만 나오나요?</h3>"
+  ],
+  [
+   "차수가 높아질수록 모드가 촘촘해져 개별 모드의 영향이 줄어듭니다.</p>",
+   "차수가 높아질수록 모드가 촘촘해져 개별 모드의 영향이 줄어듭니다. 접선모드와 경사모드 표는 300 Hz 이하에서 가장 낮은 10개를 보여 줍니다. 큰 방에서는 분포 그래프에 높은 차수의 접선·경사 모드 일부를 그리지 않습니다.</p>"
+  ]
+ ],
+ "electrical-calculator.html": [
+  [
+   "Impedance 탭의 병렬 계산은 0 Ω으로 입력한 칸을 건너뛰고 계산하므로, 값이 안 맞으면 0이 들어 있지 않은지 확인합니다.",
+   "Impedance 탭의 병렬 계산은 0 Ω이나 빈칸이 하나라도 있으면 값 대신 --가 나옵니다. 쓰지 않는 칸은 ✕로 지웁니다."
+  ],
+  [
+   "  function parallelImpedance(values){\n",
+   "  function parallelImpedance(values){\n    if (values.some(v => !(v > 0))) return NaN;   // 0Ω(합선)이나 빈칸이 있으면 값을 내지 않는다(화면은 \"--\")\n"
+  ],
+  [
+   "  function dbToRatio(db){",
+   "  // 아주 작은 값이 0.0000 으로 보이지 않게, 작을수록 소수 자리를 늘린다(유효 숫자 4자리).\n  function fixedSmall(x, minDigits){\n    const digits = x === 0 ? minDigits : Math.max(minDigits, 3 - Math.floor(Math.log10(Math.abs(x))));\n    return x.toFixed(Math.min(30, digits));\n  }\n  function dbToRatio(db){"
+  ],
+  [
+   "dbRatioInput.value = dbToRatio(db).toFixed(4);",
+   "dbRatioInput.value = fixedSmall(dbToRatio(db), 4);"
+  ],
+  [
+   "dbVoltRatioInput.value = dbToVoltRatio(db).toFixed(4);",
+   "dbVoltRatioInput.value = fixedSmall(dbToVoltRatio(db), 4);"
+  ],
+  [
+   "const v = Math.pow(10, db / 20);\n    voltAbsInput.value = v.toFixed(4);",
+   "const v = Math.pow(10, db / 20);\n    voltAbsInput.value = fixedSmall(v, 4);"
+  ],
+  [
+   "const v = Math.pow(10, db / 20) * DBU_REF_V;\n    voltAbsInput.value = v.toFixed(4);",
+   "const v = Math.pow(10, db / 20) * DBU_REF_V;\n    voltAbsInput.value = fixedSmall(v, 4);"
+  ],
+  [
+   "powerAbsInput.value = p.toFixed(4);",
+   "powerAbsInput.value = fixedSmall(p, 4);"
+  ],
+  [
+   "powerAbsInput.value = (pMilliwatts / 1000).toFixed(6);",
+   "powerAbsInput.value = fixedSmall(pMilliwatts / 1000, 6);"
+  ]
+ ]
+}

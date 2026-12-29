@@ -635,8 +635,8 @@
     <h2>자주 묻는 질문</h2>
     <h3>Delay 탭의 온도와 Frequency 탭의 온도가 왜 같아요?</h3>
     <p>두 탭이 서로 다른 음속을 쓰면 혼란스럽기 때문에 입력칸을 연동해 두었습니다. 한쪽을 바꾸면 다른 쪽도 같은 값으로 바뀝니다.</p>
-    <h3>Room Modes 결과가 왜 4차까지만 나오나요?</h3>
-    <p>저역에서 문제가 되는 낮은 차수를 보기 위해서입니다. 차수가 높아질수록 모드가 촘촘해져 개별 모드의 영향이 줄어듭니다.</p>
+    <h3>축모드 표가 왜 4차까지만 나오나요?</h3>
+    <p>저역에서 문제가 되는 낮은 차수를 보기 위해서입니다. 차수가 높아질수록 모드가 촘촘해져 개별 모드의 영향이 줄어듭니다. 접선모드와 경사모드 표는 300 Hz 이하에서 가장 낮은 10개를 보여 줍니다. 큰 방에서는 분포 그래프에 높은 차수의 접선·경사 모드 일부를 그리지 않습니다.</p>
     <h3>Q 값을 직접 입력하면 옥타브 버튼은 어떻게 되나요?</h3>
     <p>프리셋 버튼의 선택 표시가 해제되고, 입력한 Q 기준으로 F1·F2가 다시 계산됩니다. "≈ 몇 옥타브"는 입력한 Q에서 역산해 보여 줍니다.</p>
     <h3>음이름 입력은 어떤 형식이 되나요?</h3>
@@ -1583,8 +1583,10 @@
     }
     roomModeWarning.textContent = warning;
 
-    const tangentialFreqs = computeTangentialModes(speed, L, W, H, 3, 300);
-    const obliqueFreqs = computeObliqueModes(speed, L, W, H, 2, 300);
+    // 가장 낮은 10개는 방향마다 10차 안에 모두 들어온다. 그림까지 넉넉하게 20차로 두되, 큰 방에서 느려지지 않게 끝을 둔다.
+    const MODE_ORDER_MAX = 20;
+    const tangentialFreqs = computeTangentialModes(speed, L, W, H, MODE_ORDER_MAX, 300);
+    const obliqueFreqs = computeObliqueModes(speed, L, W, H, MODE_ORDER_MAX, 300);
 
     // ✅ 요청 반영: 접선/경사 모드도 축모드처럼 표로 나열한다 (개수가 많을 수 있어 상위 10개까지만)
     function renderModeTable(container, modes){

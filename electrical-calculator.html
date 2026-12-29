@@ -442,7 +442,7 @@
       <tr><td>AC Waveform</td><td>RMS, Peak, Peak-to-Peak 중 아무 칸이나 입력</td><td>정현파 기준 Peak = RMS × √2, P-P = 2 × Peak</td></tr>
       <tr><td>Cable/Voltage Drop</td><td>AWG(18·16·14·12·10), 편도 길이(m), 부하 전류(A)</td><td>왕복 저항 = Ω/km × (편도 길이 × 2) ÷ 1000, 전압 강하 = I × R, 손실 전력 = I² × R</td></tr>
     </table>
-    <p>Ohm's Law 탭에서는 구하려는 값의 입력칸이 잠기고 그 자리에 결과가 채워집니다. Impedance 탭의 병렬 계산은 0 Ω으로 입력한 칸을 건너뛰고 계산하므로, 값이 안 맞으면 0이 들어 있지 않은지 확인합니다. 케이블 탭의 Ω/km 값은 구리 도체 20 °C 기준 표 값(18 AWG 20.95, 16 AWG 13.17, 14 AWG 8.286, 12 AWG 5.211, 10 AWG 3.277)을 쓰며, 전압 강하가 0.5 V를 넘으면 경고 문구가 나타납니다.</p>
+    <p>Ohm's Law 탭에서는 구하려는 값의 입력칸이 잠기고 그 자리에 결과가 채워집니다. Impedance 탭의 병렬 계산은 0 Ω이나 빈칸이 하나라도 있으면 값 대신 --가 나옵니다. 쓰지 않는 칸은 ✕로 지웁니다. 케이블 탭의 Ω/km 값은 구리 도체 20 °C 기준 표 값(18 AWG 20.95, 16 AWG 13.17, 14 AWG 8.286, 12 AWG 5.211, 10 AWG 3.277)을 쓰며, 전압 강하가 0.5 V를 넘으면 경고 문구가 나타납니다.</p>
 
     <h2>숫자로 따라 해 보기</h2>
     <p>아래 값은 모두 위의 식으로 계산한 결과입니다.</p>
@@ -530,8 +530,14 @@
   }
   function seriesImpedance(values){ return values.reduce((s, v) => s + v, 0); }
   function parallelImpedance(values){
+    if (values.some(v => !(v > 0))) return NaN;   // 0Ω(합선)이나 빈칸이 있으면 값을 내지 않는다(화면은 "--")
     const sumRecip = values.reduce((s, v) => s + (v > 0 ? 1 / v : 0), 0);
     return sumRecip > 0 ? 1 / sumRecip : 0;
+  }
+  // 아주 작은 값이 0.0000 으로 보이지 않게, 작을수록 소수 자리를 늘린다(유효 숫자 4자리).
+  function fixedSmall(x, minDigits){
+    const digits = x === 0 ? minDigits : Math.max(minDigits, 3 - Math.floor(Math.log10(Math.abs(x))));
+    return x.toFixed(Math.min(30, digits));
   }
   function dbToRatio(db){ return Math.pow(10, db / 10); }
   function ratioToDb(ratio){ return 10 * Math.log10(ratio); }
@@ -749,7 +755,7 @@
   dbInput.addEventListener('input', () => {
     const db = parseFloat(dbInput.value);
     if (!isFinite(db)) return;
-    dbRatioInput.value = dbToRatio(db).toFixed(4);
+    dbRatioInput.value = fixedSmall(dbToRatio(db), 4);
   });
   dbRatioInput.addEventListener('input', () => {
     const ratio = parseFloat(dbRatioInput.value);
@@ -762,7 +768,7 @@
   dbVoltInput.addEventListener('input', () => {
     const db = parseFloat(dbVoltInput.value);
     if (!isFinite(db)) return;
-    dbVoltRatioInput.value = dbToVoltRatio(db).toFixed(4);
+    dbVoltRatioInput.value = fixedSmall(dbToVoltRatio(db), 4);
   });
   dbVoltRatioInput.addEventListener('input', () => {
     const ratio = parseFloat(dbVoltRatioInput.value);
@@ -787,14 +793,14 @@
     const db = parseFloat(dbVInput.value);
     if (!isFinite(db)) return;
     const v = Math.pow(10, db / 20);
-    voltAbsInput.value = v.toFixed(4);
+    voltAbsInput.value = fixedSmall(v, 4);
     dbuInput.value = (20 * Math.log10(v / DBU_REF_V)).toFixed(3);
   });
   dbuInput.addEventListener('input', () => {
     const db = parseFloat(dbuInput.value);
     if (!isFinite(db)) return;
     const v = Math.pow(10, db / 20) * DBU_REF_V;
-    voltAbsInput.value = v.toFixed(4);
+    voltAbsInput.value = fixedSmall(v, 4);
     dbVInput.value = (20 * Math.log10(v)).toFixed(3);
   });
 
@@ -813,14 +819,14 @@
     const db = parseFloat(dbWInput.value);
     if (!isFinite(db)) return;
     const p = Math.pow(10, db / 10);
-    powerAbsInput.value = p.toFixed(4);
+    powerAbsInput.value = fixedSmall(p, 4);
     dbmInput.value = (db + 30).toFixed(3);
   });
   dbmInput.addEventListener('input', () => {
     const db = parseFloat(dbmInput.value);
     if (!isFinite(db)) return;
     const pMilliwatts = Math.pow(10, db / 10);
-    powerAbsInput.value = (pMilliwatts / 1000).toFixed(6);
+    powerAbsInput.value = fixedSmall(pMilliwatts / 1000, 6);
     dbWInput.value = (db - 30).toFixed(3);
   });
 

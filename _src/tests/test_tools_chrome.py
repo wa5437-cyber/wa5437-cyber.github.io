@@ -1,4 +1,4 @@
-import pathlib, re, subprocess, sys, unittest
+import json, pathlib, re, subprocess, sys, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "_src" / "tools"))
@@ -24,6 +24,9 @@ SCRIPT_FIXES = {"acoustics-calculator.html": (
     ("const splRef = parseFloat(volRefSplInput.value) || 100;", "const splRef = numberOr(volRefSplInput.value, 100);"),
     ("parseFloat(absorptionAlphaInput.value) || 0.15)", "numberOr(absorptionAlphaInput.value, 0.15))"),
 )}
+# 그 뒤에 고친 곳은 양이 많아 파일에 [원래, 고친 뒤] 짝으로 적는다(12/29 딜레이 설명·온도 빈칸, 방 모드 차수, 병렬 0Ω, 작은 값 표시).
+for _name, _pairs in json.loads((ROOT / "_src" / "tests" / "tool_fixes.json").read_text(encoding="utf-8")).items():
+    SCRIPT_FIXES[_name] = SCRIPT_FIXES.get(_name, ()) + tuple(tuple(p) for p in _pairs)
 NAVER_META = '<meta name="naver-site-verification" content="47461b4d6caa40f7468eb8d719005d01d284c880">'
 SCRIPT = re.compile(r"<script\b[^>]*>.*?</script>", re.S)
 BLOCKS = (chrome_tools.HEAD_RE, chrome_tools.TOP_RE, chrome_tools.BOTTOM_RE, chrome_tools.PAIR_RE)
