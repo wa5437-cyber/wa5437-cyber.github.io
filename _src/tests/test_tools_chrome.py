@@ -14,6 +14,16 @@ BEFORE_BY_FILE = {n: "3d00f09" for n in ("generator.html", "trainer.html", "rta.
                                          "effects-listening.html", "stage-sound-quiz.html")}
 BEFORE_BY_FILE.update({n: "bfa7f35" for n in ("delay-calculator.html", "electrical-calculator.html", "acoustics-calculator.html")})
 BEFORE_BY_FILE["tempo-pitch-calculator.html"] = "40a8a0d"   # 12/08 설명 글 추가
+# 12/29 계산 오류 수정: 0을 빈칸으로 보고 기본값으로 바꾸던 세 곳. 여기 적은 것 말고는 스크립트가 한 글자도 달라지면 안 된다.
+SCRIPT_FIXES = {"acoustics-calculator.html": (
+    ("  function currentSpeedOfSound(){\n    const tempC = parseFloat(tempInput.value) || 20;",
+     "  // 빈칸(숫자가 아닌 값)일 때만 기본값을 쓴다. 0은 실제로 넣은 값이다.\n"
+     "  function numberOr(value, fallback){\n    const n = parseFloat(value);\n"
+     "    return Number.isFinite(n) ? n : fallback;\n  }\n\n"
+     "  function currentSpeedOfSound(){\n    const tempC = numberOr(tempInput.value, 20);"),
+    ("const splRef = parseFloat(volRefSplInput.value) || 100;", "const splRef = numberOr(volRefSplInput.value, 100);"),
+    ("parseFloat(absorptionAlphaInput.value) || 0.15)", "numberOr(absorptionAlphaInput.value, 0.15))"),
+)}
 NAVER_META = '<meta name="naver-site-verification" content="47461b4d6caa40f7468eb8d719005d01d284c880">'
 SCRIPT = re.compile(r"<script\b[^>]*>.*?</script>", re.S)
 BLOCKS = (chrome_tools.HEAD_RE, chrome_tools.TOP_RE, chrome_tools.BOTTOM_RE, chrome_tools.PAIR_RE)
@@ -24,10 +34,15 @@ def original(name):
     r = subprocess.run(["git", "show", f"{ref}:{name}"], cwd=str(ROOT), capture_output=True, text=True)
     if r.returncode != 0:
         raise unittest.SkipTest(f"git show {ref}:{name} 실패")
+    text = r.stdout
+    for old, new in SCRIPT_FIXES.get(name, ()):
+        if text.count(old) != 1:
+            raise AssertionError(f"{name}: 고친 곳의 원본 문장이 하나가 아님: {old[:60]}")
+        text = text.replace(old, new)
     # 10/19 네이버 소유 확인 메타를 모든 쪽에 넣었으므로, 그 이전 커밋 원본에도 같은 줄을 넣어 비교한다.
-    if "naver-site-verification" not in r.stdout:
-        return r.stdout.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n' + NAVER_META, 1)
-    return r.stdout
+    if "naver-site-verification" not in text:
+        return text.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n' + NAVER_META, 1)
+    return text
 
 
 def disk(name):
