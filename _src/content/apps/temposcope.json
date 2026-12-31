@@ -161,8 +161,8 @@
      "en": "Keep time with your DAW"
     },
     "text": {
-     "ko": "Ableton Link(무료)로 같은 와이파이의 Ableton Live·Link 지원 앱과 템포·박을 맞춥니다. Pro 에서는 메트로놈 템포와 시작·정지를 MIDI 클럭으로 DAW·앱·MIDI 장비와 주고받고(처음 3분 무료), MTC 를 보내면 DAW가 재생·정지·위치를 따라옵니다(Logic Pro에서 확인). Logic Pro·Pro Tools 등 일부 DAW는 MIDI 클럭을 받지 않습니다. 재생 중에 템포를 바꾸면 받는 쪽 마디 위치가 어긋날 수 있어, 템포를 바꿀 때는 정지 → 재생을 권합니다. DAW별 연결 방법은 위 「DAW 연결 방법」에 있습니다.",
-     "en": "Ableton Link (free) keeps tempo and beat in step with Ableton Live and Link-enabled apps on the same Wi-Fi. With Pro, the metronome sends and receives tempo and start/stop as MIDI clock with DAWs, apps and MIDI gear (first 3 minutes free), and when it sends MTC your DAW follows play, stop and position (tested with Logic Pro). Some DAWs, such as Logic Pro and Pro Tools, don't receive MIDI clock. Changing tempo during playback can shift the bar position on the receiving side, so stop and play again when you change tempo. Step-by-step setup for each DAW is under \"Connect your DAW\" above."
+     "ko": "Ableton Link(무료)로 같은 와이파이의 Ableton Live·Link 지원 앱과 템포·박을 맞춥니다. Pro 에서는 메트로놈 템포와 시작·정지를 MIDI 클럭으로 DAW·앱·MIDI 장비와 주고받고(처음 3분 무료), MTC 를 보내면 DAW가 재생·정지·위치를 따라옵니다(Logic Pro에서 확인). Logic Pro·Pro Tools 등 일부 DAW는 MIDI 클럭을 받지 않습니다. 1.8.1부터는 MIDI 클럭을 보내며 재생하는 중에 템포를 바꾸면 다음 마디 첫 박부터 바뀌어, 정지하지 않아도 됩니다. 이전 버전에서는 정지 → 재생을 권합니다. DAW별 연결 방법은 위 「DAW 연결 방법」에 있습니다.",
+     "en": "Ableton Link (free) keeps tempo and beat in step with Ableton Live and Link-enabled apps on the same Wi-Fi. With Pro, the metronome sends and receives tempo and start/stop as MIDI clock with DAWs, apps and MIDI gear (first 3 minutes free), and when it sends MTC your DAW follows play, stop and position (tested with Logic Pro). Some DAWs, such as Logic Pro and Pro Tools, don't receive MIDI clock. From version 1.8.1, a tempo change made while playing and sending MIDI clock takes effect on the first beat of the next bar, so you don't need to stop. In earlier versions, stop and play again. Step-by-step setup for each DAW is under \"Connect your DAW\" above."
     }
    },
    {
