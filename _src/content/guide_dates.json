@@ -43,6 +43,10 @@
   "modified": "2026-11-12",
   "published": "2026-10-05"
  },
+ "equal-loudness-contours": {
+  "modified": "2027-01-01",
+  "published": "2027-01-01"
+ },
  "formant-envelope-adsr": {
   "modified": "2026-12-11",
   "published": "2026-12-11"

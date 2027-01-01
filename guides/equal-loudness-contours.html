@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="naver-site-verification" content="47461b4d6caa40f7468eb8d719005d01d284c880">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>등청감 곡선과 phon·sone — 주파수별 청감과 A·C 가중치 | ML Music Studio</title>
+<meta name="description" content="ISO 226 등청감 곡선의 40·60·80 phon 값, phon과 sone의 관계, A·C 가중치 감쇠량, 모니터 레벨이 저음 판단에 주는 영향을 표와 계산으로 정리했습니다.">
+<link rel="canonical" href="https://mlmusicstudio.co.kr/guides/equal-loudness-contours.html">
+<meta name="theme-color" content="#f4f5f3">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ML Music Studio">
+<meta property="og:url" content="https://mlmusicstudio.co.kr/guides/equal-loudness-contours.html">
+<meta property="og:title" content="등청감 곡선과 phon·sone — 주파수별 청감과 A·C 가중치">
+<meta property="og:description" content="ISO 226 등청감 곡선의 40·60·80 phon 값, phon과 sone의 관계, A·C 가중치 감쇠량, 모니터 레벨이 저음 판단에 주는 영향을 표와 계산으로 정리했습니다.">
+<meta property="og:image" content="https://mlmusicstudio.co.kr/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/guide.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2274337627237362" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "등청감 곡선과 phon·sone — 주파수별 청감과 A·C 가중치",
+  "description": "ISO 226 등청감 곡선의 40·60·80 phon 값, phon과 sone의 관계, A·C 가중치 감쇠량, 모니터 레벨이 저음 판단에 주는 영향을 표와 계산으로 정리했습니다.",
+  "inLanguage": "ko",
+  "image": "https://mlmusicstudio.co.kr/og-image.png",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": { "@type": "Person", "name": "이효섭", "url": "https://mlmusicstudio.co.kr/about/" },
+  "publisher": { "@type": "Organization", "name": "ML Music Studio", "logo": { "@type": "ImageObject", "url": "https://mlmusicstudio.co.kr/og-image.png" } },
+  "mainEntityOfPage": "https://mlmusicstudio.co.kr/guides/equal-loudness-contours.html"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header"><div class="wrap bar"><a class="brand" href="/">ML Music Studio</a><nav class="site-nav" aria-label="주 메뉴"><details class="menu"><summary>메뉴</summary><ul class="nav"><li><a href="/work/">작업</a></li><li><a href="/studio/">녹음실</a></li><li><a href="/apps/">앱</a></li><li><a href="/tools/">웹 도구</a></li><li><a href="/plugins/">플러그인</a></li><li><a href="/guides/" aria-current="page">가이드</a></li></ul></details><ul class="nav nav-wide"><li><a href="/work/">작업</a></li><li><a href="/studio/">녹음실</a></li><li><a href="/apps/">앱</a></li><li><a href="/tools/">웹 도구</a></li><li><a href="/plugins/">플러그인</a></li><li><a href="/guides/" aria-current="page">가이드</a></li></ul></nav></div></header>
+
+<main class="wrap" id="main" tabindex="-1">
+<article class="article">
+  <div class="crumb"><a href="/guides/">가이드</a> / 도구 가이드</div>
+  <h1>등청감 곡선 — 주파수마다 다른 귀의 감도</h1>
+  <div class="meta">도구 가이드 · 약 5분</div>
+
+  <p class="lede">음압계의 숫자가 같아도 50 Hz와 3 kHz는 전혀 다른 크기로 들립니다. 이 차이를 실험으로 측정해 "같은 크기로 느껴지는 점"을 이은 그래프가 등청감 곡선이며, 국제 표준은 ISO 226입니다.</p>
+
+  <h2>읽는 법 — 선 하나가 크기 하나</h2>
+  <p>가로축은 주파수, 세로축은 음압 레벨(dB SPL)입니다. 한 곡선 위의 모든 점은 청감상 같은 크기이고, 그 곡선의 phon 값은 1 kHz 지점의 dB SPL로 정합니다.</p>
+  <table class="data">
+<tr><th>주파수</th><th>40 phon</th><th>60 phon</th><th>80 phon</th></tr>
+<tr><td>31.5 Hz</td><td>88 dB</td><td>99 dB</td><td>110 dB</td></tr>
+<tr><td>63 Hz</td><td>73 dB</td><td>86 dB</td><td>98 dB</td></tr>
+<tr><td>100 Hz</td><td>64 dB</td><td>79 dB</td><td>92 dB</td></tr>
+<tr><td>200 Hz</td><td>53 dB</td><td>70 dB</td><td>86 dB</td></tr>
+<tr><td>1 kHz</td><td>40 dB</td><td>60 dB</td><td>80 dB</td></tr>
+<tr><td>4 kHz</td><td>37 dB</td><td>58 dB</td><td>78 dB</td></tr>
+<tr><td>8 kHz</td><td>52 dB</td><td>72 dB</td><td>91 dB</td></tr>
+  </table>
+  <p class="note">ISO 226:2003 식으로 계산해 반올림한 순음 값입니다. 2023년 개정판과는 차이가 작으며, 개인차와 청취 환경에 따라 실제 느낌은 달라집니다.</p>
+
+  <h2>볼륨을 바꾸면 음색 균형이 달라 보이는 이유</h2>
+  <div class="example">
+    <h3>예시 — 63 Hz와 1 kHz를 함께 20 dB 낮추기</h3>
+    <p>80 phon에서 두 음은 63 Hz 98 dB, 1 kHz 80 dB로 같게 들립니다. 둘 다 20 dB 내리면 1 kHz는 60 dB(60 phon)가 되지만 63 Hz는 78 dB입니다. 60 phon에 필요한 86 dB보다 8 dB 낮아 저음이 뒤로 물러난 것처럼 느껴집니다.</p>
+  </div>
+  <p>믹싱에서 모니터 레벨을 일정하게 두고 작업하라고 하는 배경이 여기에 있습니다. 공연장에서도 리허설과 본 공연의 레벨이 크게 다르면 저역 밸런스에 대한 인상이 달라질 수 있습니다.</p>
+
+  <h2>phon과 sone</h2>
+  <div class="formula">
+    sone = 2^((phon − 40) ÷ 10) &nbsp;(약 40 phon 이상)<br>
+    40 phon = 1 sone · 50 phon = 2 sone · 70 phon = 8 sone
+  </div>
+  <p>phon은 어느 곡선에 속하는지를 나타내는 눈금이라 40 phon과 80 phon의 비율이 "두 배"를 뜻하지 않습니다. 느끼는 크기의 비율을 말하려면 sone을 씁니다.</p>
+
+  <h2>A·C 가중치와의 관계</h2>
+  <table class="data">
+<tr><th>주파수</th><th>A 가중치</th><th>C 가중치</th></tr>
+<tr><td>31.5 Hz</td><td>약 −39 dB</td><td>약 −3 dB</td></tr>
+<tr><td>63 Hz</td><td>약 −26 dB</td><td>약 −0.8 dB</td></tr>
+<tr><td>100 Hz</td><td>약 −19 dB</td><td>약 −0.3 dB</td></tr>
+<tr><td>1 kHz</td><td>0 dB</td><td>0 dB</td></tr>
+<tr><td>4 kHz</td><td>약 +1 dB</td><td>약 −0.8 dB</td></tr>
+  </table>
+  <p>A 가중치는 40 phon 곡선을 근사해 뒤집은 모양이고, C 가중치는 큰 소리에서 곡선이 평평해지는 특성을 반영합니다. 무대예술전문인 표준교재는 C 가중치의 기준을 90 phon으로 설명하며, 100 phon으로 적은 문헌도 있습니다. 측정기 설정은 <a class="inline" href="/guides/spl-meter-weighting-fast-slow-leq.html">SPL 미터 설정 가이드</a>를 참고하세요.</p>
+
+  <h2>시험에서 자주 헷갈리는 점</h2>
+  <ul>
+    <li><strong>1 kHz가 가장 민감하다고 고른다.</strong> 1 kHz는 phon의 기준점이고, 감도가 가장 높은 곳은 3~4 kHz 부근입니다.</li>
+    <li><strong>어느 음량에서는 곡선이 평평하다고 본다.</strong> 큰 소리일수록 덜 휘지만 완전히 평평해지지는 않습니다.</li>
+    <li><strong>A 가중치의 기준 곡선을 바꿔 외운다.</strong> A는 40 phon입니다.</li>
+  </ul>
+
+  <div class="callout">
+    <div class="ico">🎚️</div>
+    <div class="body">
+      <b>신호 발생기</b>
+      <p>작은 볼륨에서 1 kHz와 100 Hz 사인파를 번갈아 재생해 보세요. 같은 출력 설정인데 크기 차이가 느껴집니다. 큰 음량은 청력과 스피커에 해로울 수 있습니다.</p>
+      <a href="/generator.html">▸ 신호 발생기 열기</a>
+    </div>
+  </div>
+
+  <div class="related">
+    <h2>이어서 읽기</h2>
+    <a href="/guides/spl-meter-weighting-fast-slow-leq.html">SPL 미터 설정 읽는 법 — A·C·Z 가중치, Fast·Slow, Leq <span>· 도구 가이드</span></a>
+    <a href="/guides/decibel-formulas-and-units.html">데시벨 공식과 단위 총정리 <span>· 도구 가이드</span></a>
+    <a href="/guides/sound-three-elements-pitch-loudness-timbre.html">소리의 3요소 — 높이·크기·음색과 배음 구조 <span>· 도구 가이드</span></a>
+    <a href="/guides/">가이드 전체 보기 <span>· ML Music Studio</span></a>
+  </div>
+
+  <!-- author-box -->
+  <aside class="author-box" aria-label="글쓴이">
+    <div class="who"><strong>이효섭</strong> · 사운드 엔지니어</div>
+    <p>ML Music Studio를 운영하며, 현장에서 쓰는 앱과 웹 도구를 만듭니다.</p>
+    <p class="meta"><a href="/about/">글쓴이 소개</a> · 게시 2027-01-01</p>
+  </aside>
+  <!-- /author-box -->
+</article>
+</main>
+
+<footer class="site-footer"><div class="wrap foot-grid"><div class="foot-brand"><a class="brand" href="/">ML Music Studio</a><p class="foot-tag">서울 용산의 녹음·믹싱·마스터링 스튜디오입니다. 현장에서 쓰는 앱과 웹 도구도 만듭니다.</p></div><div class="foot-col"><p class="foot-h">작업</p><ul class="foot-links"><li><a href="/work/">작업</a></li><li><a href="/about/">소개</a></li></ul></div><div class="foot-col"><p class="foot-h">스튜디오</p><ul class="foot-links"><li><a href="/studio/">녹음실</a></li><li><a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9B%90%ED%9A%A8%EB%A1%9C4%EA%B0%80%20120-3" rel="noopener">오시는 길</a></li></ul></div><div class="foot-col"><p class="foot-h">제품</p><ul class="foot-links"><li><a href="/apps/">앱</a></li><li><a href="/tools/">웹 도구</a></li><li><a href="/plugins/">플러그인</a></li><li><a href="/guides/">가이드</a></li><li><a href="https://software.mlmusicstudio.co.kr/ko/" rel="noopener">제품 사이트(플러그인·구매)</a></li></ul></div><div class="foot-col"><p class="foot-h">문의</p><ul class="foot-links"><li><a href="/contact/">문의 안내</a></li><li><a href="https://open.kakao.com/o/sQhjCeZb" rel="noopener">카카오톡으로 문의</a></li><li><a href="mailto:wa547@hanmail.net">wa547@hanmail.net</a></li><li><a href="https://www.instagram.com/mlmusic_studio/" rel="noopener">Instagram</a></li><li><a href="/privacy/">개인정보처리방침</a></li></ul></div></div><div class="wrap"><p class="copy">© 2026 ML Music Studio</p><p class="biz">상호 엠엘뮤직스튜디오(ML Music Studio) · 대표 이효섭 · 사업자등록번호 163-05-01983 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=1630501983" rel="noopener">[사업자정보 확인]</a> · 통신판매업 신고 제2026-안양동안-1060호 · 주소 경기도 안양시 동안구 · 이메일 wa547@hanmail.net, wa5437@gmail.com</p></div></footer>
+
+</body>
+</html>
